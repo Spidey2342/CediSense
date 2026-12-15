@@ -920,3 +920,22 @@ ul {
     gap: 40px;
   }
 }
+/* YELLOW AND BLACK THEME */
+body {
+  background-color: #000000 !important;
+  color: #FFD700 !important;
+}
+header, nav, .navbar {
+  background-color: #000000 !important;
+}
+a {
+  color: #FFD700 !important;
+}
+button, .btn {
+  background-color: #FFD700 !important;
+  color: #000000 !important;
+  border: none !important;
+}
+h1, h2, h3 {
+  color: #FFD700 !important;
+}
