@@ -26,7 +26,7 @@
         <li><a href="#home">Home</a></li>
         <li><a href="#how-it-works">How it advises</a></li>
         <li><a href="#try-it">Try it</a></li>
-        <li><a href="login.html">Log in</a></li>
+        <li><a href="#" id="loginBtn">Log in</a></li>
       </ul>
     </nav>
 
@@ -335,6 +335,56 @@
 
     <p class="footer-bottom">© 2026 CediSense. A student group project.</p>
   </footer>
+<!-- LOGIN MODAL -->
+<style>
+#loginModal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);z-index:9999;justify-content:center;align-items:center}
+#loginModal.show{display:flex}
+.login-box{background:white;padding:30px;border-radius:12px;width:90%;max-width:350px;text-align:center;position:relative}
+.login-box input{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:8px;box-sizing:border-box}
+.login-box button{width:100%;padding:12px;background:#6c5ce7;color:white;border:none;border-radius:8px;font-weight:bold;cursor:pointer}
+.close-btn{position:absolute;top:10px;right:15px;font-size:22px;cursor:pointer}
+</style>
 
+<div id="loginModal">
+  <div class="login-box">
+    <span class="close-btn" id="closeLogin">&times;</span>
+    <h2>Welcome back</h2>
+    <p>Log in to CediSense</p>
+    <input type="email" id="loginEmail" placeholder="Email">
+    <input type="password" id="loginPassword" placeholder="Password">
+    <button id="doLogin">Log in</button>
+    <p id="loginMsg" style="color:green;font-size:14px"></p>
+  </div>
+</div>
+
+<script>
+document.getElementById('loginBtn').addEventListener('click', function(e){
+  e.preventDefault();
+  document.getElementById('loginModal').classList.add('show');
+});
+document.getElementById('closeLogin').addEventListener('click', function(){
+  document.getElementById('loginModal').classList.remove('show');
+});
+document.getElementById('loginModal').addEventListener('click', function(e){
+  if(e.target.id === 'loginModal'){
+    document.getElementById('loginModal').classList.remove('show');
+  }
+});
+document.getElementById('doLogin').addEventListener('click', function(){
+  var email = document.getElementById('loginEmail').value;
+  var pass = document.getElementById('loginPassword').value;
+  if(!email || !pass){
+    document.getElementById('loginMsg').style.color = 'red';
+    document.getElementById('loginMsg').innerText = 'Please enter email and password';
+    return;
+  }
+  document.getElementById('loginMsg').style.color = 'green';
+  document.getElementById('loginMsg').innerText = 'Logged in as ' + email;
+  setTimeout(function(){
+    document.getElementById('loginModal').classList.remove('show');
+  }, 1000);
+});
+</script>
+<!-- END LOGIN MODAL -->
 </body>
 </html>
