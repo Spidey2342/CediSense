@@ -939,3 +939,13 @@ button, .btn {
 h1, h2, h3 {
   color: #FFD700 !important;
 }
+/* ONE SIDE GREEN - ONE SIDE IMAGE */
+body {
+  background: 
+    linear-gradient(to right, #0E7A3E 0%, #0E7A3E 50%, rgba(0,0,0,0.35) 50%, rgba(0,0,0,0.35) 100%),
+    url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1600');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-color: #0E7A3E !important;
+}
