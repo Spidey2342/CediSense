@@ -1,9 +1,7 @@
-/* =====================================================================
-   CEDISENSE — LANDING PAGE STYLES (index.html)
-   ===================================================================== */
+/* Landing page styles (index.html) */
 
 
-/* ===== COLOURS AND FONTS (CSS VARIABLES) ===== */
+/* ===== COLOURS AND FONTS ===== */
 :root {
   --sidebar: #0F1A14;
   --dark-bg: #0B120E;
@@ -73,7 +71,7 @@ ul {
   color: var(--chart-green);
 }
 
-/* Small label with a yellow dot, e.g. "• HOW IT ADVISES" */
+/* small rounded label with a yellow dot */
 .eyebrow {
   display: inline-flex;
   align-items: center;
@@ -270,7 +268,7 @@ ul {
 }
 
 
-/* ===== ADVISOR CARD (on the hero photo) ===== */
+/* ===== ADVISOR CARD ===== */
 .advisor-card {
   width: 380px;
   padding: 24px;
@@ -299,8 +297,14 @@ ul {
 }
 
 .advisor-status::before {
-  content: "● ";
-  color: var(--chart-green);
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  margin-right: 8px;
+  vertical-align: middle;
+  background-color: var(--chart-green);
 }
 
 .advisor-verdict {
@@ -377,7 +381,7 @@ ul {
 }
 
 
-/* ===== SECTIONS (shared) ===== */
+/* ===== SECTIONS ===== */
 .section {
   padding: 120px 6%;
 }
@@ -428,7 +432,7 @@ ul {
 }
 
 
-/* ===== HOW IT WORKS (3 STEP CARDS) ===== */
+/* ===== HOW IT WORKS ===== */
 .steps-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -519,8 +523,14 @@ ul {
 }
 
 .step-list li::before {
-  content: "● ";
-  color: var(--accent);
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  margin-right: 8px;
+  vertical-align: middle;
+  background-color: var(--accent);
 }
 
 .step-note {
@@ -720,8 +730,14 @@ ul {
 }
 
 .result-list li::before {
-  content: "● ";
-  color: var(--accent);
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  margin-right: 8px;
+  vertical-align: middle;
+  background-color: var(--accent);
 }
 
 .result-link {
@@ -843,7 +859,7 @@ ul {
 }
 
 
-/* ===== MOBILE (screens 768px and smaller) ===== */
+/* ===== MOBILE ===== */
 @media (max-width: 768px) {
   /* Hide the menu links, keep the logo and button */
   .nav-links {

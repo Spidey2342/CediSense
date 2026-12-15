@@ -14,15 +14,7 @@
 </head>
 <body>
 
-  <!--
-    REFERENCE PAGE FOR THE GROUP
-    - Copy the SIDEBAR and PAGE HEADER into budget.html, goals.html and insights.html.
-      Only change which link has class="active".
-    - Icons are small inline SVGs (no emoji, no icon library). Copy an icon by
-      copying its whole <svg class="icon"> ... </svg> tag. Its colour follows the text colour.
-    - All numbers below are SAMPLE values. Later, dashboard.js will replace them
-      using the ids (e.g. id="total-income").
-  -->
+  <!-- Reference page. Copy the sidebar and header into the other app pages. The numbers are sample values. -->
 
   <div class="app">
 
@@ -37,7 +29,7 @@
         <div class="avatar" id="user-initials">AM</div>
         <div>
           <p class="user-name" id="user-name">Ama Mensah</p>
-          <p class="user-detail" id="user-university">KNUST · Student</p>
+          <p class="user-detail" id="user-university">KNUST student</p>
         </div>
       </div>
 
@@ -118,17 +110,17 @@
       </header>
 
 
-      <!-- ===== ADVISOR HERO (verdict, top 3 advice, health score) ===== -->
+      <!-- ===== ADVISOR BOX ===== -->
       <section class="advisor-hero">
         <div>
           <p class="advisor-label">
             <span class="coin">₵</span>
             CediSense Advisor
-            <span class="advisor-status">• updated just now</span>
+            <span class="advisor-status">updated just now</span>
           </p>
 
           <h2 class="verdict" id="verdict-text">
-            You're on track — but <span class="verdict-highlight">food is eating your budget.</span>
+            You're on track, but <span class="verdict-highlight">food is eating your budget.</span>
           </h2>
 
           <!-- dashboard.js will fill this list with the top 3 advice items -->
@@ -163,7 +155,7 @@
             <svg class="icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
             Budget health: <span id="health-label">Good</span>
           </p>
-          <a href="insights.html" class="score-link">Why this score? →</a>
+          <a href="insights.html" class="score-link">Why this score?</a>
         </div>
       </section>
 
@@ -228,7 +220,7 @@
           <div class="card-header">
             <div>
               <h3 class="card-title">Where your money went</h3>
-              <p class="card-subtitle">December so far · ₵1,850.00 spent</p>
+              <p class="card-subtitle">December so far, ₵1,850.00 spent</p>
             </div>
             <div class="chart-legend">
               <span><span class="legend-box"></span>Spent</span>
@@ -325,7 +317,7 @@
         <div class="card">
           <div class="card-header">
             <h3 class="card-title">Recent entries</h3>
-            <a href="budget.html" class="link-green">View all →</a>
+            <a href="budget.html" class="link-green">View all</a>
           </div>
 
           <table class="entries-table">
@@ -434,7 +426,7 @@
               <svg class="icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
               On track for June
             </p>
-            <p class="card-subtitle">₵1,800.00 to go · about ₵300.00 a month</p>
+            <p class="card-subtitle">₵1,800.00 to go, about ₵300.00 a month</p>
           </div>
         </div>
       </section>
@@ -443,7 +435,8 @@
   </div>
 
 
-  <!-- ===== SCRIPTS (in this order). Uncomment when the JS files are ready. ===== -->
+  <!-- ===== SCRIPTS ===== -->
+  <!-- keep this order, uncomment when the js files are done -->
   <!--
   <script src="js/storage.js"></script>
   <script src="js/auth.js"></script>

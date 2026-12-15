@@ -1,32 +1,7 @@
-/* =====================================================================
-   CEDISENSE — REFERENCE STYLES FOR THE APP PAGES
-   Used by: dashboard.html, budget.html, goals.html, insights.html
-   See dashboard-reference.html for a full example page.
-   (The landing, login and signup pages use landing.css instead.)
-
-   HOW TO USE THIS FILE (for everyone in the group)
-   - Do NOT add colours directly. Use the variables in :root, e.g. var(--primary).
-   - Copy the sidebar + page header from dashboard-reference.html into your page.
-   - Do NOT use emoji as icons. Copy an inline <svg class="icon"> from
-     dashboard-reference.html instead.
-   - Build your page from the ready-made classes below:
-
-     ICONS      .icon  .icon-small  .icon-text  .icon-green  .icon-red  .icon-accent
-     LAYOUT     .app  .sidebar  .main  .grid-4  .grid-3  .grid-2  .grid-wide-left
-     HEADER     .page-header  .page-title  .eyebrow  .header-actions
-     BUTTONS    .btn  .btn-primary  .btn-outline  .btn-green  .btn-small  .btn-icon
-     CARDS      .card  .card-dark  .card-title  .card-subtitle  .stat-card
-     ADVISOR    .advisor-hero  .advisor-label  .verdict  .advice-row  .score-ring
-     CHARTS     .bar-chart  .bar-column  .bar  .bar-limit  .progress  .progress-fill
-     BADGES     .badge  .badge-need  .badge-want  .badge-income  .badge-over
-     TABLE      .entries-table  .amount-income  .amount-expense
-     FORMS      .form-group  .input  .input-error  .error-text  .toggle
-     ALERTS     .alert  .alert-warning  .alert-caution  .alert-good
-     OTHER      .empty-state  .modal-overlay  .modal  .filter-tabs  .hidden
-   ===================================================================== */
+/* Shared styles for the app pages: dashboard, budget, goals and insights */
 
 
-/* ===== COLOURS AND FONTS (CSS VARIABLES) ===== */
+/* ===== COLOURS AND FONTS ===== */
 :root {
   --sidebar: #0F1A14;
   --dark-bg: #0B120E;
@@ -85,15 +60,14 @@ a {
   text-decoration: none;
 }
 
-/* Use this class to hide anything with JavaScript: element.classList.add("hidden") */
+/* add this class in js to hide something */
 .hidden {
   display: none;
 }
 
 
-/* ===== ICONS (inline SVG, no emoji) =====
-   Every icon is an <svg class="icon" viewBox="0 0 24 24"> with simple lines.
-   "currentColor" means the icon takes the text colour of its parent.   */
+/* ===== ICONS ===== */
+/* icons are inline svg, currentColor makes them the same colour as the text */
 .icon {
   width: 20px;
   height: 20px;
@@ -134,7 +108,7 @@ a {
 }
 
 
-/* ===== PAGE LAYOUT (SIDEBAR + MAIN AREA) ===== */
+/* ===== PAGE LAYOUT ===== */
 .app {
   display: grid;
   grid-template-columns: 260px 1fr;
@@ -267,7 +241,7 @@ a {
   margin-top: 10px;
 }
 
-/* Small pill label above titles, e.g. "• DECEMBER 2026 CHECK-IN" */
+/* small rounded label above the page title */
 .eyebrow {
   display: inline-flex;
   align-items: center;
@@ -438,7 +412,7 @@ a {
 }
 
 
-/* ===== STAT CARDS (Safe to spend, Income, Expenses, Saved) ===== */
+/* ===== STAT CARDS ===== */
 .stat-card {
   background-color: var(--white);
   border-radius: var(--radius-large);
@@ -503,7 +477,7 @@ a {
 }
 
 
-/* ===== ADVISOR HERO (dark card at the top of the dashboard) ===== */
+/* ===== ADVISOR BOX ===== */
 .advisor-hero {
   display: grid;
   grid-template-columns: 2fr 1fr;
@@ -534,7 +508,7 @@ a {
   color: #9CA3AF;
 }
 
-/* The big sentence, e.g. "You're on track — but food is eating your budget." */
+/* the big sentence at the top of the advisor box */
 .verdict {
   font-size: 40px;
   margin: 20px 0 24px;
@@ -607,11 +581,8 @@ a {
 }
 
 
-/* ===== HEALTH SCORE RING =====
-   The ring is a circle filled with a "conic-gradient".
-   JavaScript changes the yellow part, for example for a score of 72:
-   scoreRing.style.background =
-     "conic-gradient(var(--accent) 72%, rgba(255,255,255,0.1) 0)";       */
+/* ===== HEALTH SCORE RING ===== */
+/* conic-gradient fills part of the circle. js changes the 72% to the real score */
 .score-ring {
   width: 200px;
   height: 200px;
@@ -659,11 +630,8 @@ a {
 }
 
 
-/* ===== BAR CHART (built with divs, no chart library) =====
-   Each .bar gets its height from JavaScript:
-   bar.style.height = percent + "%";
-   .bar-limit is the dashed "recommended" line, placed with
-   limitLine.style.bottom = percent + "%";                               */
+/* ===== BAR CHART ===== */
+/* made with divs. js sets each bar's height and the dashed line's bottom in % */
 .chart-legend {
   display: flex;
   gap: 16px;
@@ -751,8 +719,8 @@ a {
 }
 
 
-/* ===== PROGRESS BARS (50/30/20 check, goals) =====
-   JavaScript sets the width: fill.style.width = percent + "%";         */
+/* ===== PROGRESS BARS ===== */
+/* js sets the width of .progress-fill */
 .split-row {
   margin-bottom: 24px;
 }
@@ -804,7 +772,7 @@ a {
 }
 
 
-/* ===== BADGES (small coloured labels) ===== */
+/* ===== BADGES ===== */
 .badge {
   display: inline-flex;
   align-items: center;
@@ -1004,7 +972,7 @@ a {
 }
 
 
-/* ===== ALERTS (advice boxes with a coloured left border) ===== */
+/* ===== ALERTS ===== */
 .alert {
   display: flex;
   gap: 12px;
@@ -1033,7 +1001,7 @@ a {
 }
 
 
-/* ===== FILTER TABS (All / Income / Expenses) ===== */
+/* ===== FILTER TABS ===== */
 .filter-tabs {
   display: flex;
   gap: 8px;
@@ -1055,7 +1023,7 @@ a {
 }
 
 
-/* ===== EMPTY STATE (shown when there is no data yet) ===== */
+/* ===== EMPTY STATE ===== */
 .empty-state {
   text-align: center;
   padding: 48px 24px;
@@ -1069,9 +1037,8 @@ a {
 }
 
 
-/* ===== MODAL (pop-up box, e.g. New Goal) =====
-   Show it with:  modal.classList.remove("hidden");
-   Hide it with:  modal.classList.add("hidden");                         */
+/* ===== MODAL ===== */
+/* pop-up box. remove the hidden class to show it */
 .modal-overlay {
   position: fixed;
   top: 0;
@@ -1085,7 +1052,7 @@ a {
   z-index: 100;
 }
 
-/* When the overlay also has .hidden, hide it (this rule wins over display:flex) */
+/* needed because .modal-overlay already has display: flex */
 .modal-overlay.hidden {
   display: none;
 }
@@ -1114,7 +1081,7 @@ a {
 }
 
 
-/* ===== MOBILE (screens 768px and smaller) ===== */
+/* ===== MOBILE ===== */
 @media (max-width: 768px) {
   /* Sidebar moves to the top instead of the left */
   .app {
