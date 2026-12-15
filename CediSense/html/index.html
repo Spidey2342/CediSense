@@ -1,390 +1,107 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CediSense | Your Personal Money Advisor</title>
-
-  <!-- Google Fonts: Inter Tight for big headings, Inter for normal text -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
-
-  <!-- Styles for the landing page -->
-  <link rel="stylesheet" href="css/index.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CediSense - Get Advised</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{
+  min-height:100vh;color:#fff;
+  background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)), url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1600');
+  background-size:cover;background-position:center;background-repeat:no-repeat;
+}
+.top-bar{display:flex;justify-content:space-between;padding:20px 40px;font-size:12px;letter-spacing:1px}
+.top-bar a{color:#fff;text-decoration:none}
+.main{display:flex;justify-content:space-between;align-items:flex-start;padding:10px 50px 40px;gap:40px;max-width:1250px;margin:0 auto}
+.left{flex:1.2;display:flex;flex-direction:column;justify-content:space-between;min-height:75vh}
+/* TOP LEFT ADVISOR BOX */
+.advisor-box{background:rgba(255,255,255,0.12);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.2);border-radius:15px;padding:18px;max-width:300px}
+.advisor-box h3{font-size:18px}
+.advisor-box h3 span{color:#FFD700}
+.advisor-box .online{font-size:12px;color:#ccc}
+.advisor-box p{font-size:13px;line-height:1.5;margin-top:10px;color:#eee}
+.advisor-box p b{color:#FFD700}
+/* BOTTOM LEFT BIG TEXT */
+.big-text{margin-top:60px}
+.big-text h1{font-size:62px;line-height:1.0;font-weight:900;text-transform:uppercase;text-shadow:2px 2px 10px rgba(0,0,0,0.7)}
+.big-text h1 .yellow{color:#FFD700}
+/* RIGHT FORM */
+.right{flex:1;max-width:400px}
+.right .small-logo{font-size:20px;font-weight:900}
+.right .small-logo span{color:#FFD700}
+.right h2{font-size:22px;margin:5px 0 20px;line-height:1.2}
+.right h2 .yellow{color:#FFD700}
+.form-box{background:rgba(255,255,255,0.15);backdrop-filter:blur(12px);border-radius:20px;padding:25px}
+.form-box label{font-size:13px;font-weight:bold;display:block;margin-top:12px;text-align:left}
+.form-box input{width:100%;padding:12px;margin-top:5px;background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.3);border-radius:20px;color:#fff;outline:none}
+.form-box input::placeholder{color:#ddd}
+.form-box button{width:100%;padding:13px;background:#FFD700;color:#000;border:none;border-radius:25px;font-weight:bold;font-size:16px;cursor:pointer;margin-top:20px}
+.form-box .login{font-size:13px;text-align:center;margin-top:15px}
+.form-box .login a{color:#FFD700;text-decoration:none}
+@media(max-width:800px){
+  .main{flex-direction:column;padding:20px}
+  .left{min-height:auto}
+  .big-text h1{font-size:42px}
+  .right{max-width:100%;width:100%}
+}
+</style>
 </head>
 <body>
 
-  <!-- ===== NAVIGATION BAR ===== -->
-  <header class="navbar">
-    <a href="index.html" class="logo">
-      <span class="coin">₵</span>
-      Cedi<span class="logo-highlight">Sense</span>
-    </a>
+<div class="top-bar">
+  <div></div>
+  <a href="#">BACK TO HOME</a>
+</div>
 
-    <nav>
-      <ul class="nav-links">
-        <li><a href="#home">Home</a></li>
-        <li><a href="#how-it-works">How it advises</a></li>
-        <li><a href="#try-it">Try it</a></li>
-        <li><a href="#" id="loginBtn">Log in</a></li>
-      </ul>
-    </nav>
-
-    <a href="signup.html" class="btn btn-primary btn-small">
-      Get my advice
-      <span class="btn-icon">
-        <svg class="icon" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg>
-      </span>
-    </a>
-  </header>
-
-
-  <main>
-
-    <!-- ===== HERO SECTION ===== -->
-    <section class="hero" id="home">
-      <div class="hero-text">
-        <span class="eyebrow">Your personal money advisor</span>
-
-        <h1 class="hero-title">
-          Stop guessing.<br>
-          Get <em class="highlight">advised.</em>
-        </h1>
-
-        <p class="hero-description">
-          Tell CediSense what comes in and what goes out. It tells you what to
-          cut and how much you can spend each week.
-        </p>
-
-        <div class="hero-buttons">
-          <a href="signup.html" class="btn btn-primary">
-            Get my advice
-            <span class="btn-icon">
-              <svg class="icon" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg>
-            </span>
-          </a>
-          <a href="#try-it" class="btn btn-outline">See an example</a>
-        </div>
-      </div>
-
-      <!-- Example advisor card floating on the photo -->
-      <div class="advisor-card">
-        <div class="advisor-header">
-          <span class="coin">₵</span>
-          <div>
-            <p class="advisor-name">CediSense Advisor</p>
-            <p class="advisor-status">Online</p>
-          </div>
-        </div>
-
-        <p class="advisor-verdict">
-          You're on track, <span class="text-danger">but food is too high.</span>
-        </p>
-
-        <div class="advice-item advice-warning">
-          <p class="advice-level">Warning</p>
-          <p>Food takes 30% of your income. Cut ₵150 by cooking with friends.</p>
-        </div>
-
-        <div class="advice-item advice-caution">
-          <p class="advice-level">Caution</p>
-          <p>You can safely spend ₵85 per week on fun.</p>
-        </div>
-
-        <div class="advice-item advice-good">
-          <p class="advice-level">Good</p>
-          <p>Save ₵300 now and you'll hit your laptop goal by June.</p>
-        </div>
-
-        <a href="signup.html" class="btn btn-primary btn-full btn-small">Get advice like this</a>
-      </div>
-    </section>
-
-
-    <!-- ===== QUESTIONS STRIP ===== -->
-    <section class="questions-strip">
-      <p class="strip-label">CediSense answers the questions you actually ask</p>
-      <p class="strip-question">"Can I afford new sneakers?"</p>
-      <p class="strip-question">"Will my allowance last till month end?"</p>
-      <p class="strip-question">"How much should I save?"</p>
-    </section>
-
-
-    <!-- ===== HOW IT WORKS SECTION ===== -->
-    <section class="section" id="how-it-works">
-      <div class="section-heading">
-        <span class="eyebrow">How it advises</span>
-        <h2 class="big-title">
-          You give it numbers.<br>
-          It gives you a <em class="highlight">plan.</em>
-        </h2>
-      </div>
-
-      <div class="steps-grid">
-
-        <!-- Step 1: the student enters numbers -->
-        <article class="step-card card-cream">
-          <p class="step-number">01. You share</p>
-          <p class="mini-label">Income sources</p>
-          <div class="mini-row">
-            <span class="mini-input">Allowance ₵1,500</span>
-            <span class="mini-input">Part-time job ₵600</span>
-          </div>
-          <p class="mini-label">Expenses</p>
-          <span class="mini-input">Hostel ₵600</span>
-          <span class="mini-input">Food ₵720</span>
-          <span class="mini-input">Data &amp; airtime ₵130</span>
-        </article>
-
-        <!-- Step 2: the app does the maths -->
-        <article class="step-card card-dark">
-          <p class="step-number">02. It analyses</p>
-          <div class="split-bar">
-            <div class="split-needs"></div>
-            <div class="split-wants"></div>
-            <div class="split-savings"></div>
-          </div>
-          <div class="split-numbers">
-            <p>Needs<br><strong>58%</strong></p>
-            <p>Wants<br><strong>19%</strong></p>
-            <p>Savings<br><strong>23%</strong></p>
-          </div>
-          <div class="split-numbers">
-            <p>Overspend<br><strong class="text-danger">₵120 high</strong></p>
-            <p>Days left<br><strong>18 days</strong></p>
-          </div>
-        </article>
-
-        <!-- Step 3: the app gives advice -->
-        <article class="step-card card-gold">
-          <p class="step-number">03. It advises</p>
-          <p class="step-score">72</p>
-          <ul class="step-list">
-            <li>Food budget exceeded by ₵40</li>
-            <li>Potential to save ₵100 more</li>
-          </ul>
-          <p class="step-note">Advice is based on the 50/30/20 rule: needs, wants and savings.</p>
-        </article>
-
-      </div>
-    </section>
-
-
-    <!-- ===== FEATURES SECTION ===== -->
-    <section class="section" id="features">
-      <h2 class="big-title left">
-        Advice for every <em class="highlight">money moment</em>
-      </h2>
-
-      <div class="features-grid">
-
-        <article class="feature-card card-cream feature-wide">
-          <div>
-            <span class="tag">Overspending alerts</span>
-            <p class="feature-quote">"Entertainment went up 40%. Try a ₵100 weekly cap."</p>
-          </div>
-          <!-- Small bar chart made with divs -->
-          <div class="mini-chart">
-            <div class="mini-bar bar-red"></div>
-            <div class="mini-bar bar-light"></div>
-            <div class="mini-bar bar-grey"></div>
-          </div>
-        </article>
-
-        <article class="feature-card card-dark">
-          <span class="tag tag-dark">Safe-to-spend</span>
-          <p class="feature-number">₵85 <span class="feature-unit">/ week</span></p>
-          <p class="feature-note">What you can spend without stress.</p>
-        </article>
-
-        <article class="feature-card card-gold">
-          <span class="tag tag-dark">Saving plan</span>
-          <p class="feature-quote">Save ₵300 a month and get the laptop by June 2027</p>
-        </article>
-
-        <article class="feature-card card-dark feature-row">
-          <div class="score-ring">
-            <span>72</span>
-          </div>
-          <div>
-            <p class="feature-title">Health score</p>
-            <p class="text-good">Good standing</p>
-          </div>
-        </article>
-
-        <article class="feature-card card-cream">
-          <span class="tag">End-of-month forecast</span>
-          <p class="feature-quote">"At this rate you'll have ₵120 left on the 31st."</p>
-        </article>
-
-      </div>
-    </section>
-
-
-    <!-- ===== TRY THE ADVISOR SECTION ===== -->
-    <!-- The form does not work yet. index.js will make "Advise me" show a real result. -->
-    <section class="section try-section" id="try-it">
-      <div>
-        <h2 class="big-title left">Try the <em class="highlight">advisor</em></h2>
-
-        <form class="try-form" id="try-form">
-          <label for="try-income">Monthly income (₵)</label>
-          <input type="number" id="try-income" class="dark-input" value="2400" min="0">
-
-          <label for="try-expenses">Monthly expenses (₵)</label>
-          <input type="number" id="try-expenses" class="dark-input" value="1850" min="0">
-
-          <label for="try-category">Biggest expense</label>
-          <select id="try-category" class="dark-input">
-            <option>Food &amp; Drinks</option>
-            <option>Hostel</option>
-            <option>Transport</option>
-            <option>Data &amp; Airtime</option>
-            <option>Fun</option>
-          </select>
-
-          <button type="submit" class="btn btn-primary btn-full">Advise me</button>
-        </form>
-      </div>
-
-      <!-- Example result (sample numbers) -->
-      <div class="result-card" id="try-result">
-        <p class="result-label">Result for Dec 2026</p>
-        <p class="result-verdict">"You'll finish the month with <span class="text-good">₵550</span> to spare."</p>
-        <ul class="result-list">
-          <li>Save ₵480 this month to build a buffer.</li>
-          <li>Food is your biggest expense at 32%. Cook twice more each week.</li>
-        </ul>
-        <a href="signup.html" class="result-link">Get the full breakdown</a>
-      </div>
-    </section>
-
-
-    <!-- ===== BEFORE AND AFTER SECTION ===== -->
-    <section class="section compare-grid">
-      <article class="compare-card card-dark">
-        <p class="mini-label">Without CediSense</p>
-        <p class="crossed">Broke by week 3</p>
-        <p class="crossed">No idea where money went</p>
-        <p class="crossed">Saving "later"</p>
-      </article>
-
-      <article class="compare-card card-cream">
-        <p class="mini-label">With CediSense</p>
-        <p class="check-item">
-          <svg class="icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-          Weekly safe-to-spend
-        </p>
-        <p class="check-item">
-          <svg class="icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-          Know exactly what to cut
-        </p>
-        <p class="check-item">
-          <svg class="icon" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-          A real savings plan
-        </p>
-      </article>
-    </section>
-
-
-    <!-- ===== CALL TO ACTION SECTION ===== -->
-    <section class="cta">
-      <h2 class="big-title">
-        Your money has questions.<br>
-        Get <em class="highlight">answers.</em>
-      </h2>
-      <a href="signup.html" class="btn btn-primary">
-        Get my advice
-        <span class="btn-icon">
-          <svg class="icon" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg>
-        </span>
-      </a>
-    </section>
-
-  </main>
-
-
-  <!-- ===== FOOTER ===== -->
-  <footer class="footer">
-    <div class="footer-top">
-      <div>
-        <a href="index.html" class="logo">
-          <span class="coin">₵</span>
-          Cedi<span class="logo-highlight">Sense</span>
-        </a>
-        <p class="footer-text">A money advisor for university students in Ghana.</p>
-      </div>
-
-      <div class="footer-links">
-        <div>
-          <p class="footer-heading">Product</p>
-          <a href="#home">Home</a>
-          <a href="#how-it-works">How it advises</a>
-          <a href="#try-it">Try it</a>
-        </div>
-        <div>
-          <p class="footer-heading">Account</p>
-          <a href="signup.html">Sign up</a>
-          <a href="login.html">Log in</a>
-        </div>
-      </div>
+<div class="main">
+  <!-- LEFT -->
+  <div class="left">
+    <div class="advisor-box">
+      <h3>Cedi<span>Sense</span> Advisor</h3>
+      <div class="online">● online</div>
+      <p>Hi! I'm your money Advisor. Give me <b>1 minute</b> and I'll tell you where your money should go.</p>
     </div>
 
-    <!-- Big faded brand name at the bottom -->
-    <p class="footer-brand">CediSense</p>
+    <div class="big-text">
+      <h1>STOP<br>GUESSING.<br>GET <span class="yellow">ADVISED.</span></h1>
+    </div>
+  </div>
 
-    <p class="footer-bottom">© 2026 CediSense. A student group project.</p>
-  </footer>
-<!-- LOGIN MODAL -->
-<style>
-#loginModal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);z-index:9999;justify-content:center;align-items:center}
-#loginModal.show{display:flex}
-.login-box{background:white;padding:30px;border-radius:12px;width:90%;max-width:350px;text-align:center;position:relative}
-.login-box input{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:8px;box-sizing:border-box}
-.login-box button{width:100%;padding:12px;background:#6c5ce7;color:white;border:none;border-radius:8px;font-weight:bold;cursor:pointer}
-.close-btn{position:absolute;top:10px;right:15px;font-size:22px;cursor:pointer}
-</style>
+  <!-- RIGHT -->
+  <div class="right">
+    <div class="small-logo">Cedi<span>Sense</span></div>
+    <h2>CREATE ACCOUNT<br>GET YOUR PERSONAL<br>MONEY <span class="yellow">ADVISOR</span></h2>
 
-<div id="loginModal">
-  <div class="login-box">
-    <span class="close-btn" id="closeLogin">&times;</span>
-    <h2>Welcome back</h2>
-    <p>Log in to CediSense</p>
-    <input type="email" id="loginEmail" placeholder="Email">
-    <input type="password" id="loginPassword" placeholder="Password">
-    <button id="doLogin">Log in</button>
-    <p id="loginMsg" style="color:green;font-size:14px"></p>
+    <div class="form-box">
+      <label>Full name</label>
+      <input type="text" id="fullName" placeholder="Nana Ama">
+      <label>Email</label>
+      <input type="email" id="email" placeholder="you@university.edu.gh">
+      <label>University</label>
+      <input type="text" id="uni" placeholder="eg. HTU">
+      <label>Password</label>
+      <input type="password" id="pass" placeholder="Create a password">
+      <label>Confirm password</label>
+      <input type="password" id="pass2" placeholder="Confirm password">
+      <button id="doCreate">Create Account</button>
+      <p class="login">Already have an account? <a href="#" id="loginBtn">Log in</a></p>
+      <p id="msg" style="color:#FFD700;text-align:center;margin-top:10px"></p>
+    </div>
   </div>
 </div>
 
 <script>
-document.getElementById('loginBtn').addEventListener('click', function(e){
-  e.preventDefault();
-  document.getElementById('loginModal').classList.add('show');
-});
-document.getElementById('closeLogin').addEventListener('click', function(){
-  document.getElementById('loginModal').classList.remove('show');
-});
-document.getElementById('loginModal').addEventListener('click', function(e){
-  if(e.target.id === 'loginModal'){
-    document.getElementById('loginModal').classList.remove('show');
-  }
-});
-document.getElementById('doLogin').addEventListener('click', function(){
-  var email = document.getElementById('loginEmail').value;
-  var pass = document.getElementById('loginPassword').value;
-  if(!email || !pass){
-    document.getElementById('loginMsg').style.color = 'red';
-    document.getElementById('loginMsg').innerText = 'Please enter email and password';
-    return;
-  }
-  document.getElementById('loginMsg').style.color = 'green';
-  document.getElementById('loginMsg').innerText = 'Logged in as ' + email;
-  setTimeout(function(){
-    document.getElementById('loginModal').classList.remove('show');
-  }, 1000);
+document.getElementById('doCreate').addEventListener('click', function(){
+  var n = document.getElementById('fullName').value;
+  var e = document.getElementById('email').value;
+  var p = document.getElementById('pass').value;
+  var p2 = document.getElementById('pass2').value;
+  if(!n || !e || !p){ document.getElementById('msg').innerText = 'Please fill all fields'; return; }
+  if(p !== p2){ document.getElementById('msg').innerText = 'Passwords do not match'; return; }
+  document.getElementById('msg').innerText = 'Welcome, ' + n + '! Account created.';
 });
 </script>
-<!-- END LOGIN MODAL -->
+
 </body>
 </html>
