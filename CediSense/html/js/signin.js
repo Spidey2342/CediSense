@@ -1,4 +1,4 @@
-// sigin.js: runs the log in form on login.html
+// signin.js: runs the log in form on login.html
 
 const loginForm = document.getElementById("login-form");
 const errorBox = document.getElementById("error");
