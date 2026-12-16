@@ -1,5 +1,6 @@
 const form = document.querySelector("#register-form");
-const errorBox = document.querySelector("#error");
+const errorBox = document.querySelector("#msg");
+
 
 form.addEventListener("submit", handleSubmit);
 

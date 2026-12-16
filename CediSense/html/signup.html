@@ -32,35 +32,25 @@
     <div class="small-logo">Cedi<span>Sense</span></div>
     <h2>CREATE ACCOUNT<br>GET YOUR PERSONAL<br>MONEY <span class="yellow">ADVISOR</span></h2>
 
-    <div class="form-box">
+    <form class="form-box" id="register-form">
       <label>Full name</label>
-      <input type="text" id="fullName" placeholder="Nana Ama">
+      <input type="text" id="username" placeholder="Nana Ama">
       <label>Email</label>
       <input type="email" id="email" placeholder="you@university.edu.gh">
       <label>University</label>
-      <input type="text" id="uni" placeholder="eg. HTU">
+      <input type="text" id="university" placeholder="eg. HTU">
       <label>Password</label>
-      <input type="password" id="pass" placeholder="Create a password">
+      <input type="password" id="password" placeholder="Create a password">
       <label>Confirm password</label>
-      <input type="password" id="pass2" placeholder="Confirm password">
-      <button id="doCreate">Create Account</button>
+      <input type="password" id="confirmed_password" placeholder="Confirm password">
+      <button id="doCreate" type="submit">Create Account</button>
       <p class="login">Already have an account? <a href="#" id="loginBtn">Log in</a></p>
       <p id="msg" style="color:#FFD700;text-align:center;margin-top:10px"></p>
-    </div>
+    </form>
   </div>
 </div>
 
-<script>
-document.getElementById('doCreate').addEventListener('click', function(){
-  var n = document.getElementById('fullName').value;
-  var e = document.getElementById('email').value;
-  var p = document.getElementById('pass').value;
-  var p2 = document.getElementById('pass2').value;
-  if(!n || !e || !p){ document.getElementById('msg').innerText = 'Please fill all fields'; return; }
-  if(p !== p2){ document.getElementById('msg').innerText = 'Passwords do not match'; return; }
-  document.getElementById('msg').innerText = 'Welcome, ' + n + '! Account created.';
-});
-</script>
+<script src="./js/signup.js"></script>
 
 </body>
 </html>
