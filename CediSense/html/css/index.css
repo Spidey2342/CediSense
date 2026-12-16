@@ -905,7 +905,7 @@ ul {
   .features-grid,
   .try-section,
   .compare-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .feature-wide {

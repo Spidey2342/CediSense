@@ -5,6 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CediSense | Budget</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/budget.css">
 </head>
 
@@ -13,38 +15,65 @@
 <div class="dashboard">
 
     
-<!-- SIDEBAR -->
-<nav class="navigation">
+<!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar">
+      <a href="dashboard.html" class="logo">
+        <span class="coin">₵</span>
+        <div>Cedi<span class="logo-highlight">Sense</span></div>
+      </a>
 
-    <a href="#" class="nav-link">
-        Advisor
-    </a>
+      <div class="user-card">
+        <div class="avatar" id="user-initials"></div>
+        <div>
+          <p class="user-name" id="user-name"></p>
+          <p class="user-detail" id="user-university"></p>
+        </div>
+      </div>
 
-    <a href="#" class="nav-link active">
-        Budget
-    </a>
+      <nav>
+        <ul class="nav-links">
+          <li>
+            <a href="dashboard.html">
+              <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16 8 14 14 8 16 10 10 16 8"/></svg>
+              Advisor
+            </a>
+          </li>
+          <li>
+            <a href="budget.html" class="active">
+              <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18"/><circle cx="16" cy="15" r="1"/></svg>
+              Budget
+            </a>
+          </li>
+          <li>
+            <a href="goals.html">
+              <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+              Goals
+            </a>
+          </li>
+          <li>
+            <a href="insights.html">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M3 3v18h18"/><polyline points="7 15 11 10 14 13 20 7"/></svg>
+              Insights
+            </a>
+          </li>
+        </ul>
+      </nav>
 
-    <a href="#" class="nav-link">
-        Goals
-    </a>
-
-    <a href="#" class="nav-link">
-        Insights
-    </a>
-
-</nav>
-
-<div class="sidebar-bottom">
-
-    <a href="#" class="nav-link">
-        Settings
-    </a>
-
-    <a href="#" class="reset-link">
-        Reset Data
-    </a>
-
-</div>
+      <ul class="nav-links sidebar-bottom">
+        <li>
+          <a href="#" id="logout-link">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><path d="M21 12H9"/></svg>
+            Log out
+          </a>
+        </li>
+        <li>
+          <a href="#" class="reset-link" id="reset-data">
+            <svg class="icon" viewBox="0 0 24 24"><polyline points="3 4 3 10 9 10"/><path d="M3.5 15a9 9 0 1 0 2-9.4L3 10"/></svg>
+            Reset data
+          </a>
+        </li>
+      </ul>
+    </aside>
 
     <!-- MAIN CONTENT -->
     <main class="main-content">
@@ -60,11 +89,6 @@
                 <h1>Income & Expenses</h1>
             </div>
 
-            <select class="month-selector">
-                <option>December 2026</option>
-                <option>November 2026</option>
-                <option>October 2026</option>
-            </select>
 
         </header>
 
@@ -76,12 +100,12 @@
 
             <p>
                 The more you add, the better my advice.
-                You've logged <strong>14 entries</strong> this month.
+                You've logged <strong id="entry-count">0 entries</strong> this month.
             </p>
 
-            <button class="advice-button">
-                SEE MY ADVICE <span>?</span>
-            </button>
+            <a href="insights.html" class="advice-button">
+                SEE MY ADVICE
+            </a>
 
         </section>
 
@@ -94,13 +118,14 @@
 
                 <h2><span class="plus-icon">+</span> Add Income</h2>
 
-                <form>
+                <form id="income-form">
 
                     <label for="income-source">Source</label>
                     <select id="income-source">
                         <option>Allowance</option>
-                        <option>Salary</option>
-                        <option>Business</option>
+                        <option>Part-time job</option>
+                        <option>Scholarship</option>
+                        <option>Side hustle</option>
                         <option>Other</option>
                     </select>
 
@@ -108,17 +133,19 @@
 
                         <div>
                             <label for="income-amount">Amount</label>
-                            <div class="amount-input">
+                            <div class="amount-input" id="income-amount-box">
                                 <span>₵</span>
                                 <input type="number" id="income-amount"
-                                    placeholder="1500">
+                                    placeholder="1500" step="0.01">
                             </div>
+                            <small class="error-message hidden" id="income-error">
+                                Enter an amount above ₵0
+                            </small>
                         </div>
 
                         <div>
                             <label for="income-date">Date</label>
-                            <input type="date" id="income-date"
-                                value="2026-12-01">
+                            <input type="date" id="income-date">
                         </div>
 
                     </div>
@@ -127,8 +154,8 @@
                     <input type="text" id="income-note"
                         placeholder="e.g. Monthly stipend from Dad">
 
-                    <button type="button" class="submit-button">
-                        ADD INCOME <span>?</span>
+                    <button type="submit" class="submit-button">
+                        ADD INCOME
                     </button>
 
                 </form>
@@ -141,15 +168,17 @@
 
                 <h2><span class="minus-icon">-</span> Add Expense</h2>
 
-                <form>
+                <form id="expense-form">
 
                     <label for="expense-category">Category</label>
                     <select id="expense-category">
                         <option>Food</option>
-                        <option>Transport</option>
-                        <option>Education</option>
                         <option>Hostel</option>
+                        <option>Transport</option>
                         <option>Data & Airtime</option>
+                        <option>Books</option>
+                        <option>School fees</option>
+                        <option>Fun</option>
                         <option>Other</option>
                     </select>
 
@@ -157,13 +186,12 @@
 
                         <div>
                             <label for="expense-amount">Amount</label>
-                            <div class="amount-input error-input">
+                            <div class="amount-input" id="expense-amount-box">
                                 <span>₵</span>
                                 <input type="number" id="expense-amount"
-                                    placeholder="0">
-                                <span class="error-icon">!</span>
+                                    placeholder="25" step="0.01">
                             </div>
-                            <small class="error-message">
+                            <small class="error-message hidden" id="expense-error">
                                 Enter an amount above ₵0
                             </small>
                         </div>
@@ -171,8 +199,8 @@
                         <div>
                             <label>Type</label>
                             <div class="type-selector">
-                                <button type="button" class="selected">Need</button>
-                                <button type="button">Want</button>
+                                <button type="button" class="selected" id="need-button">Need</button>
+                                <button type="button" id="want-button">Want</button>
                             </div>
                         </div>
 
@@ -182,20 +210,19 @@
 
                         <div>
                             <label for="expense-date">Date</label>
-                            <input type="date" id="expense-date"
-                                value="2026-12-15">
+                            <input type="date" id="expense-date">
                         </div>
 
                         <div>
                             <label for="expense-note">Note</label>
                             <input type="text" id="expense-note"
-                                placeholder="e.g. Lunch with Joe">
+                                placeholder="e.g. Waakye lunch">
                         </div>
 
                     </div>
 
-                    <button type="button" class="submit-button">
-                        ADD EXPENSE <span>?</span>
+                    <button type="submit" class="submit-button">
+                        ADD EXPENSE
                     </button>
 
                 </form>
@@ -206,14 +233,11 @@
 
 
         <!-- WEEKLY WARNING -->
-        <section class="weekly-warning">
+        <section class="weekly-warning hidden" id="weekly-warning">
 
             <div class="warning-icon">!</div>
 
-            <p>
-                Noted. That's your 4th food expense this week
-                (₵95 total). You have ₵85 left to spend safely this week.
-            </p>
+            <p id="weekly-warning-text"></p>
 
         </section>
 
@@ -224,12 +248,12 @@
             <div class="transactions-toolbar">
 
                 <div class="transaction-filters">
-                    <button class="filter active">All</button>
-                    <button class="filter">Income</button>
-                    <button class="filter">Expenses</button>
+                    <button class="filter active" id="filter-all">All</button>
+                    <button class="filter" id="filter-income">Income</button>
+                    <button class="filter" id="filter-expense">Expenses</button>
                 </div>
 
-                <input type="search" placeholder="Search entries...">
+                <input type="search" id="search-entries" placeholder="Search entries..." aria-label="Search entries">
 
             </div>
 
@@ -250,59 +274,8 @@
                         </tr>
                     </thead>
 
-                    <tbody>
-
-                        <tr>
-                            <td>Dec 15, 2026</td>
-                            <td><strong>Waakye lunch</strong></td>
-                            <td>Food <span class="over-label">OVER</span></td>
-                            <td><span class="type-badge">NEED</span></td>
-                            <td><strong>₵25.00</strong></td>
-                            <td><div class="progress"><span style="width: 2%"></span></div></td>
-                            <td>...</td>
-                        </tr>
-
-                        <tr>
-                            <td>Dec 14, 2026</td>
-                            <td><strong>Trotro to campus</strong></td>
-                            <td>Transport</td>
-                            <td><span class="type-badge">NEED</span></td>
-                            <td><strong>₵15.00</strong></td>
-                            <td><div class="progress"><span style="width: 2%"></span></div></td>
-                            <td>...</td>
-                        </tr>
-
-                        <tr>
-                            <td>Dec 12, 2026</td>
-                            <td><strong>MTN Data Bundle</strong></td>
-                            <td>Data & Airtime</td>
-                            <td><span class="type-badge">NEED</span></td>
-                            <td><strong>₵50.00</strong></td>
-                            <td><div class="progress"><span style="width: 5%"></span></div></td>
-                            <td>...</td>
-                        </tr>
-
-                        <tr>
-                            <td>Dec 01, 2026</td>
-                            <td><strong>Hostel Part Payment</strong></td>
-                            <td>Hostel</td>
-                            <td><span class="type-badge">NEED</span></td>
-                            <td><strong>₵600.00</strong></td>
-                            <td><div class="progress"><span style="width: 35%"></span></div></td>
-                            <td>...</td>
-                        </tr>
-
-                        <tr>
-                            <td>Dec 01, 2026</td>
-                            <td><strong>Monthly Allowance</strong></td>
-                            <td>-</td>
-                            <td><span class="income-badge">INCOME</span></td>
-                            <td class="income-amount">+₵1,500.00</td>
-                            <td><div class="progress income-progress"><span></span></div></td>
-                            <td>...</td>
-                        </tr>
-
-                    </tbody>
+                    <!-- budget.js fills this -->
+                    <tbody id="entries-body"></tbody>
 
                 </table>
 
@@ -314,5 +287,11 @@
 
 </div>
 
+<script src="js/storage.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/calculator.js"></script>
+<script src="js/advice.js"></script>
+<script src="js/sidebar.js"></script>
+<script src="js/budget.js"></script>
 </body>
 </html>

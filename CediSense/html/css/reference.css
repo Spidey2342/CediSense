@@ -60,12 +60,6 @@ a {
   text-decoration: none;
 }
 
-/* add this class in js to hide something */
-.hidden {
-  display: none;
-}
-
-
 /* ===== ICONS ===== */
 /* icons are inline svg, currentColor makes them the same colour as the text */
 .icon {
@@ -1084,8 +1078,9 @@ a {
 /* ===== MOBILE ===== */
 @media (max-width: 768px) {
   /* Sidebar moves to the top instead of the left */
+  /* minmax(0, 1fr) lets the column shrink to the screen */
   .app {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .sidebar {
@@ -1096,12 +1091,19 @@ a {
 
   .nav-links {
     flex-direction: row;
-    overflow-x: auto;
+    flex-wrap: wrap;
   }
 
-  .user-card,
-  .sidebar-bottom {
+  .nav-links a {
+    padding: 10px 12px;
+  }
+
+  .user-card {
     display: none;
+  }
+
+  .sidebar-bottom {
+    margin-top: 0;
   }
 
   .main {
@@ -1134,4 +1136,9 @@ a {
     border-radius: var(--radius);
     flex-wrap: wrap;
   }
+}
+
+/* add this class in js to hide something. Kept last so it wins */
+.hidden {
+  display: none;
 }

@@ -1,65 +1,88 @@
-const USERS_KEY = "users";
-const SESSION_KEY = "currentUser";
+// auth.js: sign up, log in and log out.
+// This is a pretend login for our school project, the passwords are kept in
+// localStorage so it is not secure. A real app would use a backend like Firebase.
 
-// Hashing with  SHA-256  not to store a plan text as password
-async function hashPassword(password, salt) {
-  const data = new TextEncoder().encode(salt + password);
-  const buffer = await crypto.subtle.digest("SHA-256", data);
-  return Array.from(new Uint8Array(buffer))
-    .map(b => b.toString(16).padStart(2, "0"))
-    .join("");
-}
+const USERS_KEY = "cedisense-users";
+const SESSION_KEY = "cedisense-session";
 
+
+// get the list of saved accounts
 function getUsers() {
-  return JSON.parse(loadData(USERS_KEY)) || [];
+  const savedText = localStorage.getItem(USERS_KEY);
+
+  if (savedText === null) {
+    return [];
+  }
+  return JSON.parse(savedText);
 }
 
 
-// To register a user 
-async function register(name, email,university, password) {
+// find the account with this email, or null if there is none
+function findUser(email) {
   const users = getUsers();
-  //converting to lowercase to prevent the use of invaliad email
+
+  for (let i = 0; i < users.length; i++) {
+    if (users[i].email === email) {
+      return users[i];
+    }
+  }
+  return null;
+}
+
+
+// create a new account. Returns an error message, or "" if it worked
+function signUp(name, email, university, password) {
+  // emails are saved in lowercase so "Ama@mail.com" and "ama@mail.com" match
   email = email.trim().toLowerCase();
 
-  if (users.some(u => u.email === email)) {
-    throw new Error("Email already registered");
+  if (name === "" || email === "" || university === "" || password === "") {
+    return "Please fill in all the fields";
   }
   if (password.length < 8) {
-    throw new Error("Password must be at least 8 characters");
+    return "Password must be at least 8 characters";
+  }
+  if (findUser(email) !== null) {
+    return "This email already has an account";
   }
 
-  const salt = crypto.randomUUID();           // unique salt per user
-  const passwordHash = await hashPassword(password, salt);
-
-  users.push({ id: crypto.randomUUID(), name, email,university, salt, passwordHash });
-  saveData(USERS_KEY, JSON.stringify(users));
+  const users = getUsers();
+  users.push({ name: name, email: email, university: university, password: password });
+  localStorage.setItem(USERS_KEY, JSON.stringify(users));
+  return "";
 }
 
-async function login(email, password) {
+
+// log in with email and password. Returns an error message, or "" if it worked
+function logIn(email, password) {
   email = email.trim().toLowerCase();
-  const user = loadData().find(u => u.email === email);
-  if (!user) throw new Error("Invalid email or password");
+  const user = findUser(email);
 
-  const hash = await hashPassword(password, user.salt);
-  if (hash !== user.passwordHash) throw new Error("Invalid email or password");
+  if (user === null || user.password !== password) {
+    return "Email or password is incorrect";
+  }
 
-  
-  localStorage.setItem(
-    SESSION_KEY,
-    JSON.stringify({ id: user.id, name: user.name, email: user.email })
-  );
+  // remember who is logged in
+  localStorage.setItem(SESSION_KEY, email);
+
+  // put this user's details into the app data so the pages can show their name
+  const data = loadData();
+  data.user = { name: user.name, email: user.email, university: user.university };
+  saveData(data);
+
+  return "";
 }
 
-function logout() {
+
+// log out and go back to the login page
+function logOut() {
   localStorage.removeItem(SESSION_KEY);
   window.location.href = "login.html";
 }
 
-function getCurrentUser() {
-  return JSON.parse(localStorage.getItem(SESSION_KEY));
-}
 
-// Call at the top of any protected page
-function requireAuth() {
-  if (!getCurrentUser()) window.location.href = "login.html";
+// put this at the top of the app pages so only logged in users can see them
+function requireLogin() {
+  if (localStorage.getItem(SESSION_KEY) === null) {
+    window.location.href = "login.html";
+  }
 }

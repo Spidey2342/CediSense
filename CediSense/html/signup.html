@@ -10,7 +10,7 @@
 
 <div class="top-bar">
   <div></div>
-  <a href="#">BACK TO HOME</a>
+  <a href="index.html">BACK TO HOME</a>
 </div>
 
 <div class="main">
@@ -18,7 +18,7 @@
   <div class="left">
     <div class="advisor-box">
       <h3>Cedi<span>Sense</span> Advisor</h3>
-      <div class="online">● online</div>
+      <div class="online">online</div>
       <p>Hi! I'm your money Advisor. Give me <b>1 minute</b> and I'll tell you where your money should go.</p>
     </div>
 
@@ -33,24 +33,26 @@
     <h2>CREATE ACCOUNT<br>GET YOUR PERSONAL<br>MONEY <span class="yellow">ADVISOR</span></h2>
 
     <form class="form-box" id="register-form">
-      <label>Full name</label>
+      <label for="username">Full name</label>
       <input type="text" id="username" placeholder="Nana Ama">
-      <label>Email</label>
+      <label for="email">Email</label>
       <input type="email" id="email" placeholder="you@university.edu.gh">
-      <label>University</label>
+      <label for="university">University</label>
       <input type="text" id="university" placeholder="eg. HTU">
-      <label>Password</label>
+      <label for="password">Password</label>
       <input type="password" id="password" placeholder="Create a password">
-      <label>Confirm password</label>
+      <label for="confirmed_password">Confirm password</label>
       <input type="password" id="confirmed_password" placeholder="Confirm password">
       <button id="doCreate" type="submit">Create Account</button>
-      <p class="login">Already have an account? <a href="#" id="loginBtn">Log in</a></p>
+      <p class="login">Already have an account? <a href="login.html" id="loginBtn">Log in</a></p>
       <p id="msg" style="color:#FFD700;text-align:center;margin-top:10px"></p>
     </form>
   </div>
 </div>
 
-<script src="./js/signup.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/signup.js"></script>
 
 </body>
 </html>

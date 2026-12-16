@@ -1,29 +1,34 @@
-const form = document.querySelector("#register-form");
-const errorBox = document.querySelector("#msg");
+// signup.js: runs the sign up form on signup.html
+
+const signupForm = document.getElementById("register-form");
+const messageBox = document.getElementById("msg");
+
+signupForm.addEventListener("submit", handleSignUp);
 
 
-form.addEventListener("submit", handleSubmit);
+// check the form, create the account, then go to the dashboard
+function handleSignUp(event) {
+  // stop the page from reloading
+  event.preventDefault();
+  messageBox.textContent = "";
 
-async function handleSubmit(e) {
-  e.preventDefault();
-  errorBox.textContent = "";
+  const name = document.getElementById("username").value.trim();
+  const email = document.getElementById("email").value;
+  const university = document.getElementById("university").value.trim();
+  const password = document.getElementById("password").value;
+  const confirmedPassword = document.getElementById("confirmed_password").value;
 
-  const username = document.querySelector("#username").value.trim();
-  const university = document.querySelector("#university").value.trim();
-  const email = document.querySelector("#email").value;
-  const password = document.querySelector("#password").value;
-  const confirmed = document.querySelector("#confirmed_password").value;
-
-  if (password !== confirmed) {
-    errorBox.textContent = "Passwords do not match";
+  if (password !== confirmedPassword) {
+    messageBox.textContent = "Passwords do not match";
     return;
   }
 
-  try {
-    await register(username, email,university, password);
-    await login(email, password);   
-    window.location.href = "dashboard.html";
-  } catch (err) {
-    errorBox.textContent = err.message;
+  const error = signUp(name, email, university, password);
+  if (error !== "") {
+    messageBox.textContent = error;
+    return;
   }
+
+  logIn(email, password);
+  window.location.href = "dashboard.html";
 }

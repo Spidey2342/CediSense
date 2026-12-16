@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
 
   <!-- Group's shared stylesheet -->
-  <link rel="stylesheet" href="../css/goals.css">
+  <link rel="stylesheet" href="css/goals.css">
 </head>
 
 <body>
@@ -28,10 +28,10 @@
       </a>
 
       <div class="user-card">
-        <div class="avatar" id="user-initials">AM</div>
+        <div class="avatar" id="user-initials"></div>
         <div>
-          <p class="user-name" id="user-name">Ama Mensah</p>
-          <p class="user-detail" id="user-university">KNUST · Student</p>
+          <p class="user-name" id="user-name"></p>
+          <p class="user-detail" id="user-university"></p>
         </div>
       </div>
 
@@ -72,9 +72,9 @@
       <ul class="nav-links sidebar-bottom">
 
         <li>
-          <a href="#">
-            <svg class="icon" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
-            Settings
+          <a href="#" id="logout-link">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><path d="M21 12H9"/></svg>
+            Log out
           </a>
         </li>
 
@@ -97,10 +97,10 @@
       <header class="page-header">
 
         <div>
-          <span class="eyebrow">Your financial journey</span>
+          <span class="eyebrow">Savings goals</span>
           <h1 class="page-title">Your Goals</h1>
           <p class="muted">
-            Track your savings and achieve your financial goals.
+            Pick something to save for and see how much to put away each month.
           </p>
         </div>
 
@@ -210,8 +210,8 @@
 
         </div>
 
-        <!-- JavaScript will display created goals here later -->
-        <div id="goals-list"></div>
+        <!-- goals.js shows the saved goals here -->
+        <div class="goals-grid" id="goals-list"></div>
 
       </section>
 
@@ -223,12 +223,15 @@
           <div>
             <h2 class="card-title">CediSense Savings Advice</h2>
             <p class="card-subtitle">
-              Get guidance to help you reach your financial goals.
+              How much to save each month to hit your dates.
             </p>
           </div>
         </div>
 
-        <div class="empty-state">
+        <!-- goals.js puts one line per goal here -->
+        <div class="goal-advice-list" id="goal-advice"></div>
+
+        <div class="empty-state" id="empty-advice">
 
           <h3>Your savings recommendation will appear here</h3>
 
@@ -245,5 +248,12 @@
 
   </div>
 
+
+  <!-- ===== SCRIPTS ===== -->
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/calculator.js"></script>
+  <script src="js/sidebar.js"></script>
+  <script src="js/goals.js"></script>
 </body>
 </html>

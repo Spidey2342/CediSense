@@ -1,5 +1,5 @@
 /* =========================================================
-   CEDISENSE — GOALS PAGE STYLESHEET
+   CEDISENSE GOALS PAGE STYLES
    Uses only the shared design rules needed by goals.html.
    Based on the group's reference.css.
 ========================================================= */
@@ -59,7 +59,7 @@ a {
   text-decoration: none;
 }
 
-/* ICONS — the sidebar uses inline SVG icons */
+/* ICONS: the sidebar uses inline SVG icons */
 .icon {
   width: 20px;
   height: 20px;
@@ -338,7 +338,7 @@ a {
   margin-bottom: 16px;
 }
 
-/* GOAL CARDS — used when JavaScript displays saved goals */
+/* GOAL CARDS, used when JavaScript displays saved goals */
 .goal-name {
   display: flex;
   align-items: center;
@@ -381,8 +381,9 @@ a {
 
 /* MOBILE RESPONSIVENESS */
 @media (max-width: 768px) {
+  /* minmax(0, 1fr) lets the column shrink to the screen */
   .app {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .sidebar {
@@ -393,12 +394,19 @@ a {
 
   .nav-links {
     flex-direction: row;
-    overflow-x: auto;
+    flex-wrap: wrap;
   }
 
-  .user-card,
-  .sidebar-bottom {
+  .nav-links a {
+    padding: 10px 12px;
+  }
+
+  .user-card {
     display: none;
+  }
+
+  .sidebar-bottom {
+    margin-top: 0;
   }
 
   .main {
@@ -413,4 +421,77 @@ a {
   .grid-2 {
     grid-template-columns: 1fr;
   }
+}
+
+/* ===== GOAL LIST AND ADVICE ===== */
+.goals-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.goal-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+}
+
+.goal-card .goal-name {
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.goal-card .goal-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.progress {
+  height: 10px;
+  background-color: var(--bg);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background-color: var(--accent);
+  border-radius: 20px;
+}
+
+.delete-button {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--danger);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.goal-advice-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.goal-advice-row {
+  background-color: var(--primary-light);
+  border-radius: var(--radius-small);
+  padding: 14px 18px;
+  font-size: 15px;
+}
+
+@media (max-width: 768px) {
+  .goals-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* add this class in js to hide something. Kept last so it wins */
+.hidden {
+  display: none;
 }
