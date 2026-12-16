@@ -16,7 +16,7 @@ function getUsers() {
 
 
 // To register a user 
-async function register(name, email, password) {
+async function register(name, email,university, password) {
   const users = getUsers();
   //converting to lowercase to prevent the use of invaliad email
   email = email.trim().toLowerCase();
@@ -31,7 +31,7 @@ async function register(name, email, password) {
   const salt = crypto.randomUUID();           // unique salt per user
   const passwordHash = await hashPassword(password, salt);
 
-  users.push({ id: crypto.randomUUID(), name, email, salt, passwordHash });
+  users.push({ id: crypto.randomUUID(), name, email,university, salt, passwordHash });
   saveData(USERS_KEY, JSON.stringify(users));
 }
 
