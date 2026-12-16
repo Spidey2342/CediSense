@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CediSense - Get Advised</title>
+<link rel="stylesheet" href="css/signup.css">
+</head>
+<body>
+
+<div class="top-bar">
+  <div></div>
+  <a href="#">BACK TO HOME</a>
+</div>
+
+<div class="main">
+  <!-- LEFT -->
+  <div class="left">
+    <div class="advisor-box">
+      <h3>Cedi<span>Sense</span> Advisor</h3>
+      <div class="online">● online</div>
+      <p>Hi! I'm your money Advisor. Give me <b>1 minute</b> and I'll tell you where your money should go.</p>
+    </div>
+
+    <div class="big-text">
+      <h1>STOP<br>GUESSING.<br>GET <span class="yellow">ADVISED.</span></h1>
+    </div>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="right">
+    <div class="small-logo">Cedi<span>Sense</span></div>
+    <h2>CREATE ACCOUNT<br>GET YOUR PERSONAL<br>MONEY <span class="yellow">ADVISOR</span></h2>
+
+    <div class="form-box">
+      <label>Full name</label>
+      <input type="text" id="fullName" placeholder="Nana Ama">
+      <label>Email</label>
+      <input type="email" id="email" placeholder="you@university.edu.gh">
+      <label>University</label>
+      <input type="text" id="uni" placeholder="eg. HTU">
+      <label>Password</label>
+      <input type="password" id="pass" placeholder="Create a password">
+      <label>Confirm password</label>
+      <input type="password" id="pass2" placeholder="Confirm password">
+      <button id="doCreate">Create Account</button>
+      <p class="login">Already have an account? <a href="#" id="loginBtn">Log in</a></p>
+      <p id="msg" style="color:#FFD700;text-align:center;margin-top:10px"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+document.getElementById('doCreate').addEventListener('click', function(){
+  var n = document.getElementById('fullName').value;
+  var e = document.getElementById('email').value;
+  var p = document.getElementById('pass').value;
+  var p2 = document.getElementById('pass2').value;
+  if(!n || !e || !p){ document.getElementById('msg').innerText = 'Please fill all fields'; return; }
+  if(p !== p2){ document.getElementById('msg').innerText = 'Passwords do not match'; return; }
+  document.getElementById('msg').innerText = 'Welcome, ' + n + '! Account created.';
+});
+</script>
+
+</body>
+</html>

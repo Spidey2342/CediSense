@@ -1,0 +1,318 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CediSense | Budget</title>
+    <link rel="stylesheet" href="css/budget.css">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    
+<!-- SIDEBAR -->
+<nav class="navigation">
+
+    <a href="#" class="nav-link">
+        Advisor
+    </a>
+
+    <a href="#" class="nav-link active">
+        Budget
+    </a>
+
+    <a href="#" class="nav-link">
+        Goals
+    </a>
+
+    <a href="#" class="nav-link">
+        Insights
+    </a>
+
+</nav>
+
+<div class="sidebar-bottom">
+
+    <a href="#" class="nav-link">
+        Settings
+    </a>
+
+    <a href="#" class="reset-link">
+        Reset Data
+    </a>
+
+</div>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="page-header">
+
+            <div>
+                <div class="advisor-label">
+                    <span></span> FEED YOUR ADVISOR
+                </div>
+
+                <h1>Income & Expenses</h1>
+            </div>
+
+            <select class="month-selector">
+                <option>December 2026</option>
+                <option>November 2026</option>
+                <option>October 2026</option>
+            </select>
+
+        </header>
+
+
+        <!-- ADVISOR BANNER -->
+        <section class="advisor-banner">
+
+            <div class="banner-icon">₵</div>
+
+            <p>
+                The more you add, the better my advice.
+                You've logged <strong>14 entries</strong> this month.
+            </p>
+
+            <button class="advice-button">
+                SEE MY ADVICE <span>?</span>
+            </button>
+
+        </section>
+
+
+        <!-- FORMS -->
+        <section class="forms-grid">
+
+            <!-- INCOME -->
+            <div class="form-card income-card">
+
+                <h2><span class="plus-icon">+</span> Add Income</h2>
+
+                <form>
+
+                    <label for="income-source">Source</label>
+                    <select id="income-source">
+                        <option>Allowance</option>
+                        <option>Salary</option>
+                        <option>Business</option>
+                        <option>Other</option>
+                    </select>
+
+                    <div class="form-row">
+
+                        <div>
+                            <label for="income-amount">Amount</label>
+                            <div class="amount-input">
+                                <span>₵</span>
+                                <input type="number" id="income-amount"
+                                    placeholder="1500">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="income-date">Date</label>
+                            <input type="date" id="income-date"
+                                value="2026-12-01">
+                        </div>
+
+                    </div>
+
+                    <label for="income-note">Note (Optional)</label>
+                    <input type="text" id="income-note"
+                        placeholder="e.g. Monthly stipend from Dad">
+
+                    <button type="button" class="submit-button">
+                        ADD INCOME <span>?</span>
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <!-- EXPENSE -->
+            <div class="form-card expense-card">
+
+                <h2><span class="minus-icon">-</span> Add Expense</h2>
+
+                <form>
+
+                    <label for="expense-category">Category</label>
+                    <select id="expense-category">
+                        <option>Food</option>
+                        <option>Transport</option>
+                        <option>Education</option>
+                        <option>Hostel</option>
+                        <option>Data & Airtime</option>
+                        <option>Other</option>
+                    </select>
+
+                    <div class="form-row">
+
+                        <div>
+                            <label for="expense-amount">Amount</label>
+                            <div class="amount-input error-input">
+                                <span>₵</span>
+                                <input type="number" id="expense-amount"
+                                    placeholder="0">
+                                <span class="error-icon">!</span>
+                            </div>
+                            <small class="error-message">
+                                Enter an amount above ₵0
+                            </small>
+                        </div>
+
+                        <div>
+                            <label>Type</label>
+                            <div class="type-selector">
+                                <button type="button" class="selected">Need</button>
+                                <button type="button">Want</button>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="form-row">
+
+                        <div>
+                            <label for="expense-date">Date</label>
+                            <input type="date" id="expense-date"
+                                value="2026-12-15">
+                        </div>
+
+                        <div>
+                            <label for="expense-note">Note</label>
+                            <input type="text" id="expense-note"
+                                placeholder="e.g. Lunch with Joe">
+                        </div>
+
+                    </div>
+
+                    <button type="button" class="submit-button">
+                        ADD EXPENSE <span>?</span>
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <!-- WEEKLY WARNING -->
+        <section class="weekly-warning">
+
+            <div class="warning-icon">!</div>
+
+            <p>
+                Noted. That's your 4th food expense this week
+                (₵95 total). You have ₵85 left to spend safely this week.
+            </p>
+
+        </section>
+
+
+        <!-- TRANSACTION HISTORY -->
+        <section class="transactions-card">
+
+            <div class="transactions-toolbar">
+
+                <div class="transaction-filters">
+                    <button class="filter active">All</button>
+                    <button class="filter">Income</button>
+                    <button class="filter">Expenses</button>
+                </div>
+
+                <input type="search" placeholder="Search entries...">
+
+            </div>
+
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>DATE</th>
+                            <th>DESCRIPTION</th>
+                            <th>CATEGORY</th>
+                            <th>TYPE</th>
+                            <th>AMOUNT</th>
+                            <th>% OF INCOME</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>Dec 15, 2026</td>
+                            <td><strong>Waakye lunch</strong></td>
+                            <td>Food <span class="over-label">OVER</span></td>
+                            <td><span class="type-badge">NEED</span></td>
+                            <td><strong>₵25.00</strong></td>
+                            <td><div class="progress"><span style="width: 2%"></span></div></td>
+                            <td>...</td>
+                        </tr>
+
+                        <tr>
+                            <td>Dec 14, 2026</td>
+                            <td><strong>Trotro to campus</strong></td>
+                            <td>Transport</td>
+                            <td><span class="type-badge">NEED</span></td>
+                            <td><strong>₵15.00</strong></td>
+                            <td><div class="progress"><span style="width: 2%"></span></div></td>
+                            <td>...</td>
+                        </tr>
+
+                        <tr>
+                            <td>Dec 12, 2026</td>
+                            <td><strong>MTN Data Bundle</strong></td>
+                            <td>Data & Airtime</td>
+                            <td><span class="type-badge">NEED</span></td>
+                            <td><strong>₵50.00</strong></td>
+                            <td><div class="progress"><span style="width: 5%"></span></div></td>
+                            <td>...</td>
+                        </tr>
+
+                        <tr>
+                            <td>Dec 01, 2026</td>
+                            <td><strong>Hostel Part Payment</strong></td>
+                            <td>Hostel</td>
+                            <td><span class="type-badge">NEED</span></td>
+                            <td><strong>₵600.00</strong></td>
+                            <td><div class="progress"><span style="width: 35%"></span></div></td>
+                            <td>...</td>
+                        </tr>
+
+                        <tr>
+                            <td>Dec 01, 2026</td>
+                            <td><strong>Monthly Allowance</strong></td>
+                            <td>-</td>
+                            <td><span class="income-badge">INCOME</span></td>
+                            <td class="income-amount">+₵1,500.00</td>
+                            <td><div class="progress income-progress"><span></span></div></td>
+                            <td>...</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

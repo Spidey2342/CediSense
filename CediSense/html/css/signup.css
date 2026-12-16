@@ -1,0 +1,41 @@
+/* Sign up page styles */
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{
+  min-height:100vh;color:#fff;
+  background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)), url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1600');
+  background-size:cover;background-position:center;background-repeat:no-repeat;
+}
+.top-bar{display:flex;justify-content:space-between;padding:20px 40px;font-size:12px;letter-spacing:1px}
+.top-bar a{color:#fff;text-decoration:none}
+.main{display:flex;justify-content:space-between;align-items:flex-start;padding:10px 50px 40px;gap:40px;max-width:1250px;margin:0 auto}
+.left{flex:1.2;display:flex;flex-direction:column;justify-content:space-between;min-height:75vh}
+/* TOP LEFT ADVISOR BOX */
+.advisor-box{background:rgba(255,255,255,0.12);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.2);border-radius:15px;padding:18px;max-width:300px}
+.advisor-box h3{font-size:18px}
+.advisor-box h3 span{color:#FFD700}
+.advisor-box .online{font-size:12px;color:#ccc}
+.advisor-box p{font-size:13px;line-height:1.5;margin-top:10px;color:#eee}
+.advisor-box p b{color:#FFD700}
+/* BOTTOM LEFT BIG TEXT */
+.big-text{margin-top:60px}
+.big-text h1{font-size:62px;line-height:1.0;font-weight:900;text-transform:uppercase;text-shadow:2px 2px 10px rgba(0,0,0,0.7)}
+.big-text h1 .yellow{color:#FFD700}
+/* RIGHT FORM */
+.right{flex:1;max-width:400px}
+.right .small-logo{font-size:20px;font-weight:900}
+.right .small-logo span{color:#FFD700}
+.right h2{font-size:22px;margin:5px 0 20px;line-height:1.2}
+.right h2 .yellow{color:#FFD700}
+.form-box{background:rgba(255,255,255,0.15);backdrop-filter:blur(12px);border-radius:20px;padding:25px}
+.form-box label{font-size:13px;font-weight:bold;display:block;margin-top:12px;text-align:left}
+.form-box input{width:100%;padding:12px;margin-top:5px;background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.3);border-radius:20px;color:#fff;outline:none}
+.form-box input::placeholder{color:#ddd}
+.form-box button{width:100%;padding:13px;background:#FFD700;color:#000;border:none;border-radius:25px;font-weight:bold;font-size:16px;cursor:pointer;margin-top:20px}
+.form-box .login{font-size:13px;text-align:center;margin-top:15px}
+.form-box .login a{color:#FFD700;text-decoration:none}
+@media(max-width:800px){
+  .main{flex-direction:column;padding:20px}
+  .left{min-height:auto}
+  .big-text h1{font-size:42px}
+  .right{max-width:100%;width:100%}
+}

@@ -1,14 +1,7 @@
-// =====================================================================
-// storage.js — saves and loads all CediSense data
-// This file must be loaded FIRST on every page, because the other
-// files (auth.js, calculator.js, advice.js, page files) use loadData()
-// and saveData().
-//
-// All data is kept in localStorage under ONE key: "cedisense-data".
-// localStorage can only store text, so we turn our object into text
-// with JSON.stringify() when saving, and back into an object with
-// JSON.parse() when loading.
-// =====================================================================
+// storage.js: saves and loads all the CediSense data.
+// Load this file first on every page, the other js files use it.
+// localStorage only stores text, so we use JSON.stringify to save
+// and JSON.parse to load.
 
 // The name (key) we use to save our data in localStorage
 const STORAGE_KEY = "cedisense-data";
