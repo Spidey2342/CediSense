@@ -1,0 +1,192 @@
+*{
+    margin: 0;
+    padding:0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: Areal, sans-serif;
+    background-color: #07120d;
+    color: white;
+    padding: 24px;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+h3{
+    font-size: x-large;
+}
+
+h4{
+    font-size: 20px;
+    font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    top: 120px;
+    text-align:justify;
+    text-align-last: left;
+    margin-left:-70px;
+}
+
+.container{
+    display: grid;
+    grid-template-columns: 55% 45%;
+    width:98%;
+    min-height: calc(100vh - 48px);
+    box-sizing: border-box;
+    background-color: #0b160f;
+    border-radius: 24px;
+    overflow:hidden;
+}
+
+.hero{
+    background-image: url("Group 5.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 15px;
+    height:100%;
+    width: 90%;
+    min-height: 0;
+    position: relative;
+    padding: 150px;
+    box-sizing: border-box;
+}
+
+.advisor-card{
+    background: rgb(255, 255, 255, 0.04);
+    border:1px solid rgb(255, 255, 255, 0.10);
+    border-radius: 14px;
+    width: 270px;
+    color: #ffffff;
+    outline:none;
+    padding:10px;
+    position: absolute;
+    top: 40px;
+}
+
+p1{
+  font-size: smaller;  
+}
+
+.hero-text{
+    position: absolute;
+    bottom: 0px;
+    left: 20px;
+    padding: 30px;
+    font-size: 30px;
+    font-family: Bebas Neue;
+}
+
+.signup{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 24px;
+}
+
+.signup header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width:100%;
+    padding-right: 10px;
+    box-sizing: border-box;
+    margin-right: -200px;
+}
+
+.signup header a{
+    font-size:xx-small;
+    width: 150px;
+    color: #ffffff;
+    outline:none;
+    padding: 15pxpx;
+    text-decoration:none;
+}
+
+.signup form{
+    width:60%;
+    height: auto;
+    max-width: 320px;
+    margin: 1px auto 0;
+    box-sizing: border-box;
+    padding: 20px ;
+    border:1px solid rgb(255, 255, 255, 0.10);
+    border-radius: 25px;
+}
+
+.signup form input,
+.signup form select{
+    background: rgb(255, 255, 255, 0.04);
+    border:1px solid rgb(255, 255, 255, 0.10);
+    border-radius: 14px;
+    width: 250px;
+    color: #ffffff;
+    outline:none;
+    padding:10px
+}
+
+.signup form input:user-invalid {
+    border: 1px solid red;
+    background-color: black;
+}
+
+.signup form input:user-valid {
+    border: 1px solid green;
+}
+
+.signup form input:focus {
+    border: 1px solid gold;
+    outline: none;
+}
+
+.tag{
+   background: rgb(255, 255, 255, 0.04);
+    border:1px solid rgb(255, 255, 255, 0.10);
+    border-radius: 5px;
+    color: #ffffff;
+    padding:3px;
+    width: 100px;
+    position: relative;
+    top:-2px;
+    text-align: left;
+    margin-top: -2px;
+    margin-left:-190px;
+    white-space: nowrap;
+    font-size:x-small;
+}
+
+.signup h4{
+    text-align: center;
+}
+
+.login{
+    text-align: center;
+    font-size: 14px;
+}
+
+.login a{
+    text-decoration: none;
+    outline:none;
+}
+
+button{
+    background: rgb(255, 255, 255, 0.04);
+    border:1px solid rgb(255, 255, 255, 0.10);
+    border-radius: 14px;
+    width: 250px;
+    color: black;
+    outline:none;
+    padding:6px;
+    background-color:yellow;
+    margin-top: 10px;
+}
+
+span1{
+    color:gold;
+}
+
+span{
+    color:gold;
+    font-style: italic;
+}
