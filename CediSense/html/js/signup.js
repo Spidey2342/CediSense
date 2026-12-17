@@ -30,5 +30,5 @@ function handleSignUp(event) {
   }
 
   logIn(email, password);
-  window.location.href = "dashboard.html";
+  window.location.href = "Dashboard-CediSense.html";
 }
