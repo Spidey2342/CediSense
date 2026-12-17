@@ -74,7 +74,7 @@ a {
 /* PAGE LAYOUT */
 .app {
   display: grid;
-  grid-template-columns: 260px 1fr;
+  grid-template-columns: 260px minmax(0, 1fr);
   min-height: 100vh;
 }
 
@@ -247,6 +247,8 @@ a {
   letter-spacing: 0.5px;
   cursor: pointer;
   transition: opacity 0.2s, transform 0.2s;
+  /* keep button text on one line */
+  white-space: nowrap;
 }
 
 .btn:hover {
@@ -488,6 +490,73 @@ a {
 @media (max-width: 768px) {
   .goals-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ===== HAMBURGER MENU ===== */
+/* logo and menu button sit on one line */
+.sidebar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* hidden on big screens, the full sidebar shows there */
+.menu-button {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: none;
+  color: #FFFFFF;
+  cursor: pointer;
+}
+
+.menu-button .icon-close {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    gap: 16px;
+  }
+
+  .menu-button {
+    display: flex;
+  }
+
+  /* the links stay hidden until the button is pressed */
+  .sidebar nav,
+  .sidebar .sidebar-bottom {
+    display: none;
+  }
+
+  .sidebar.menu-open nav {
+    display: block;
+  }
+
+  .sidebar.menu-open .sidebar-bottom {
+    display: flex;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 12px;
+  }
+
+  /* one link per line, like a normal phone menu */
+  .nav-links {
+    flex-direction: column;
+    flex-wrap: nowrap;
+  }
+
+  /* swap the three lines for an X when the menu is open */
+  .menu-open .menu-button .icon-open {
+    display: none;
+  }
+
+  .menu-open .menu-button .icon-close {
+    display: block;
   }
 }
 

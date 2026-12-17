@@ -22,10 +22,18 @@
     <!-- ===== SIDEBAR ===== -->
     <aside class="sidebar">
 
-      <a href="dashboard.html" class="logo">
-        <span class="coin">₵</span>
-        <div>Cedi<span class="logo-highlight">Sense</span></div>
-      </a>
+      <div class="sidebar-top">
+        <a href="dashboard.html" class="logo">
+          <span class="coin">₵</span>
+          <div>Cedi<span class="logo-highlight">Sense</span></div>
+        </a>
+
+        <!-- only shows on phones and tablets, menu.js opens and closes the menu -->
+        <button type="button" class="menu-button" id="menu-button" aria-label="Open menu" aria-expanded="false">
+          <svg class="icon icon-open" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+          <svg class="icon icon-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
 
       <div class="user-card">
         <div class="avatar" id="user-initials"></div>
@@ -254,6 +262,7 @@
   <script src="js/auth.js"></script>
   <script src="js/calculator.js"></script>
   <script src="js/sidebar.js"></script>
+  <script src="js/menu.js"></script>
   <script src="js/goals.js"></script>
 </body>
 </html>

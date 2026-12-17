@@ -46,6 +46,8 @@ body {
     flex-direction: column;
     gap: 24px;
     flex-shrink: 0;
+    /* same line height as the other pages so the links are the same size */
+    line-height: 1.5;
 }
 
 .logo {
@@ -616,16 +618,13 @@ td strong {
 
 @media (max-width: 1050px) {
 
-    .sidebar {
-        width: 210px;
-        padding: 25px 20px;
-    }
-
     .main-content {
         padding: 22px;
     }
 
+    /* the two forms are too narrow side by side here, so stack them */
     .forms-grid {
+        grid-template-columns: 1fr;
         gap: 15px;
     }
 
@@ -634,7 +633,7 @@ td strong {
     }
 }
 
-@media (max-width: 750px) {
+@media (max-width: 768px) {
 
     .dashboard {
         flex-direction: column;
@@ -644,11 +643,7 @@ td strong {
         width: 100%;
         height: auto;
         position: static;
-        padding: 18px;
-    }
-
-    .logo {
-        margin-bottom: 15px;
+        padding: 16px;
     }
 
     .user-card {
@@ -661,12 +656,11 @@ td strong {
     }
 
     .nav-links a {
-        padding: 10px;
+        padding: 10px 12px;
     }
 
     .sidebar-bottom {
-        margin-top: 15px;
-        flex-direction: row;
+        margin-top: 0;
     }
 
     .main-content {
@@ -715,11 +709,13 @@ td strong {
         font-size: 23px;
     }
 }
-/* Align weekly warning with income card */
+/* Align weekly warning with income card, only while the forms are side by side */
 
-.weekly-warning {
-    width: calc((100% - 22px) / 2);
-    max-width: none;
+@media (min-width: 1051px) {
+    .weekly-warning {
+        width: calc((100% - 22px) / 2);
+        max-width: none;
+    }
 }
 /* Need / Want selector */
 
@@ -753,7 +749,7 @@ td strong {
         min-height: 40px;
     }
 }
-@media (max-width: 750px) {
+@media (max-width: 768px) {
     .weekly-warning {
         width: 100%;
         max-width: 100%;
@@ -874,6 +870,73 @@ tbody tr:hover {
 .empty-row {
     text-align: center;
     padding: 30px;
+}
+
+/* ===== HAMBURGER MENU ===== */
+/* logo and menu button sit on one line */
+.sidebar-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* hidden on big screens, the full sidebar shows there */
+.menu-button {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: none;
+    color: #FFFFFF;
+    cursor: pointer;
+}
+
+.menu-button .icon-close {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        gap: 16px;
+    }
+
+    .menu-button {
+        display: flex;
+    }
+
+    /* the links stay hidden until the button is pressed */
+    .sidebar nav,
+    .sidebar .sidebar-bottom {
+        display: none;
+    }
+
+    .sidebar.menu-open nav {
+        display: block;
+    }
+
+    .sidebar.menu-open .sidebar-bottom {
+        display: flex;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        padding-top: 12px;
+    }
+
+    /* one link per line, like a normal phone menu */
+    .nav-links {
+        flex-direction: column;
+        flex-wrap: nowrap;
+    }
+
+    /* swap the three lines for an X when the menu is open */
+    .menu-open .menu-button .icon-open {
+        display: none;
+    }
+
+    .menu-open .menu-button .icon-close {
+        display: block;
+    }
 }
 
 /* keep this last so it wins over the display rules above */
