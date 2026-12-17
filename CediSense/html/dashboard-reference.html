@@ -20,10 +20,18 @@
 
     <!-- ===== SIDEBAR ===== -->
     <aside class="sidebar">
-      <a href="dashboard.html" class="logo">
-        <span class="coin">₵</span>
-        <div>Cedi<span class="logo-highlight">Sense</span></div>
-      </a>
+      <div class="sidebar-top">
+        <a href="dashboard.html" class="logo">
+          <span class="coin">₵</span>
+          <div>Cedi<span class="logo-highlight">Sense</span></div>
+        </a>
+
+        <!-- only shows on phones and tablets, menu.js opens and closes the menu -->
+        <button type="button" class="menu-button" id="menu-button" aria-label="Open menu" aria-expanded="false">
+          <svg class="icon icon-open" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+          <svg class="icon icon-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
 
       <div class="user-card">
         <div class="avatar" id="user-initials">AM</div>
@@ -68,10 +76,10 @@
 
       <ul class="nav-links sidebar-bottom">
         <li>
-          <a href="#">
-            <!-- Sliders icon -->
-            <svg class="icon" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
-            Settings
+          <a href="#" id="logout-link">
+            <!-- Log out icon -->
+            <svg class="icon" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><path d="M21 12H9"/></svg>
+            Log out
           </a>
         </li>
         <li>
@@ -444,5 +452,8 @@
   <script src="js/advice.js"></script>
   <script src="js/dashboard.js"></script>
   -->
+
+  <!-- the menu works without logging in, so it stays on -->
+  <script src="js/menu.js"></script>
 </body>
 </html>

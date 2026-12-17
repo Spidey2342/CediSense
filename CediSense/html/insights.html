@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Insights | CediSense</title>
+
+  <!-- Google Fonts: Poppins for headings, Inter for normal text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Shared styles first, then the styles only this page needs -->
+  <link rel="stylesheet" href="css/reference.css">
+  <!-- change the number after ?v= when you edit the file, so the browser loads the new one -->
+  <link rel="stylesheet" href="css/insights.css?v=2">
+</head>
+<body>
+
+  <div class="app">
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar">
+
+      <div class="sidebar-top">
+        <a href="dashboard.html" class="logo">
+          <span class="coin">₵</span>
+          <div>Cedi<span class="logo-highlight">Sense</span></div>
+        </a>
+
+        <!-- only shows on phones and tablets, menu.js opens and closes the menu -->
+        <button type="button" class="menu-button" id="menu-button" aria-label="Open menu" aria-expanded="false">
+          <svg class="icon icon-open" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+          <svg class="icon icon-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+
+      <div class="user-card">
+        <div class="avatar" id="user-initials"></div>
+        <div>
+          <p class="user-name" id="user-name"></p>
+          <p class="user-detail" id="user-university"></p>
+        </div>
+      </div>
+
+      <nav>
+        <ul class="nav-links">
+
+          <li>
+            <a href="dashboard.html">
+              <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16 8 14 14 8 16 10 10 16 8"/></svg>
+              Advisor
+            </a>
+          </li>
+
+          <li>
+            <a href="budget.html">
+              <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18"/><circle cx="16" cy="15" r="1"/></svg>
+              Budget
+            </a>
+          </li>
+
+          <li>
+            <a href="goals.html">
+              <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+              Goals
+            </a>
+          </li>
+
+          <li>
+            <a href="insights.html" class="active">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M3 3v18h18"/><polyline points="7 15 11 10 14 13 20 7"/></svg>
+              Insights
+            </a>
+          </li>
+
+        </ul>
+      </nav>
+
+      <ul class="nav-links sidebar-bottom">
+
+        <li>
+          <a href="#" id="logout-link">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><path d="M21 12H9"/></svg>
+            Log out
+          </a>
+        </li>
+
+        <li>
+          <a href="#" class="reset-link" id="reset-data">
+            <svg class="icon" viewBox="0 0 24 24"><polyline points="3 4 3 10 9 10"/><path d="M3.5 15a9 9 0 1 0 2-9.4L3 10"/></svg>
+            Reset data
+          </a>
+        </li>
+
+      </ul>
+
+    </aside>
+
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main">
+
+      <!-- ===== PAGE HEADER ===== -->
+      <header class="page-header">
+        <div>
+          <span class="eyebrow">Full report</span>
+          <h1 class="page-title">Insights</h1>
+        </div>
+        <!-- insights.js adds one option for each month that has entries -->
+        <div class="header-actions">
+          <select class="month-select" id="month-select" aria-label="Choose month"></select>
+        </div>
+      </header>
+
+
+      <div id="report">
+
+        <!-- ===== HEALTH SCORE ===== -->
+        <section class="score-card">
+          <div class="score-side">
+            <div class="ring">
+              <!-- pathLength is 100, so the dash length is the same as the score -->
+              <svg viewBox="0 0 140 140" aria-hidden="true">
+                <circle class="ring-track" cx="70" cy="70" r="62"/>
+                <circle class="ring-fill" id="ring-fill" cx="70" cy="70" r="62" pathLength="100"/>
+              </svg>
+              <div class="ring-text">
+                <span class="ring-number" id="health-score"></span>
+                <span class="score-out-of">/ 100</span>
+              </div>
+            </div>
+            <p class="health-text">Budget health: <span id="health-label"></span></p>
+          </div>
+
+          <div>
+            <p class="reason-intro" id="reason-intro"></p>
+            <div class="reason-row">
+              <span class="reason-name">Saving rate</span>
+              <div class="reason-bar"><div class="reason-fill" id="saving-bar"></div></div>
+              <span class="reason-value" id="saving-value"></span>
+              <span class="level-badge" id="saving-badge"></span>
+            </div>
+            <div class="reason-row">
+              <span class="reason-name">Needs vs wants</span>
+              <div class="reason-bar"><div class="reason-fill" id="kinds-bar"></div></div>
+              <span class="reason-value" id="kinds-value"></span>
+              <span class="level-badge" id="kinds-badge"></span>
+            </div>
+            <div class="reason-row">
+              <span class="reason-name">Spending trend</span>
+              <div class="reason-bar"><div class="reason-fill" id="trend-bar"></div></div>
+              <span class="reason-value" id="trend-value"></span>
+              <span class="level-badge" id="trend-badge"></span>
+            </div>
+            <div class="reason-row">
+              <span class="reason-name">Goal progress</span>
+              <div class="reason-bar"><div class="reason-fill" id="goal-bar"></div></div>
+              <span class="reason-value" id="goal-value"></span>
+              <span class="level-badge" id="goal-badge"></span>
+            </div>
+          </div>
+
+          <div class="lever">
+            <span class="lever-coin">₵</span>
+            <p><strong>Biggest lever:</strong> <span id="lever-text"></span></p>
+          </div>
+        </section>
+
+
+        <!-- ===== 50/30/20 CHECK + CASH FLOW ===== -->
+        <section class="report-grid">
+
+          <div class="card">
+            <div class="ratio-header">
+              <span class="section-label">Budget ratio</span>
+              <h2 class="card-title">50/30/20 Check</h2>
+            </div>
+          <div class="ratio-row">
+            <div class="ratio-top">
+              <span class="ratio-name">Needs</span>
+              <span class="ratio-status" id="needs-status"></span>
+            </div>
+            <div class="progress"><div class="progress-fill" id="needs-bar"></div></div>
+            <p class="ratio-note" id="needs-note"></p>
+          </div>
+          <div class="ratio-row">
+            <div class="ratio-top">
+              <span class="ratio-name">Wants</span>
+              <span class="ratio-status" id="wants-status"></span>
+            </div>
+            <div class="progress"><div class="progress-fill" id="wants-bar"></div></div>
+            <p class="ratio-note" id="wants-note"></p>
+          </div>
+          <div class="ratio-row">
+            <div class="ratio-top">
+              <span class="ratio-name">Savings</span>
+              <span class="ratio-status" id="savings-status"></span>
+            </div>
+            <div class="progress"><div class="progress-fill" id="savings-bar"></div></div>
+            <p class="ratio-note" id="savings-note"></p>
+          </div>
+          </div>
+
+          <div class="card">
+            <span class="section-label" id="flow-title">Cash flow forecast</span>
+            <div class="flow">
+              <div class="flow-left">
+                <div class="flow-legend">
+                  <span><span class="line-actual"></span>Actual</span>
+                  <span id="projected-legend"><span class="line-projected"></span>Projected</span>
+                </div>
+                <!-- insights.js draws the line chart here -->
+                <div id="flow-chart"></div>
+              </div>
+
+              <div class="flow-stats">
+                <p class="flow-label" id="left-label"></p>
+                <p class="flow-value" id="left-value"></p>
+                <p class="flow-label" id="daily-label"></p>
+                <p class="flow-value" id="daily-value"></p>
+                <p class="flow-finish" id="flow-finish"></p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- ===== ALL ADVICE ===== -->
+        <h2 class="section-label advice-heading">All advice this month</h2>
+        <!-- insights.js fills this with one card for each piece of advice -->
+        <section class="advice-grid" id="advice-grid"></section>
+
+      </div>
+
+
+      <!-- ===== STUDENT MONEY TIPS ===== -->
+      <section class="card">
+        <div class="tips-header">
+          <h2 class="section-label">Student money tips</h2>
+          <div class="tips-buttons">
+            <button type="button" class="round-button" id="tips-back" aria-label="Previous tips">
+              <svg class="icon icon-small" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <button type="button" class="round-button" id="tips-next" aria-label="More tips">
+              <svg class="icon icon-small" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- insights.js shows four tips at a time -->
+        <div class="tips-grid" id="tips-grid"></div>
+        <div class="tips-dots" id="tips-dots"></div>
+      </section>
+
+    </main>
+  </div>
+
+
+  <!-- ===== SCRIPTS ===== -->
+  <!-- keep this order, insights.js uses the functions from the others -->
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/calculator.js"></script>
+  <script src="js/advice.js"></script>
+  <script src="js/sidebar.js"></script>
+  <script src="js/menu.js"></script>
+  <script src="js/insights.js?v=2"></script>
+</body>
+</html>

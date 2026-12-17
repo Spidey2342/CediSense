@@ -850,7 +850,7 @@ ul {
   color: rgba(255, 255, 255, 0.05);
   margin-top: 40px;
   white-space: nowrap;
-  text-align: center; /* new centers the brand name*/
+  text-align: center;
 }
 
 .footer-bottom {
@@ -905,7 +905,7 @@ ul {
   .features-grid,
   .try-section,
   .compare-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .feature-wide {
