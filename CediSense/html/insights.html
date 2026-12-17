@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Insights | CediSense</title>
 
-  <!-- Google Fonts: Poppins for headings, Inter for normal text -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
 
@@ -18,7 +17,6 @@
 
   <div class="app">
 
-    <!-- ===== SIDEBAR ===== -->
     <aside class="sidebar">
 
       <div class="sidebar-top">
@@ -96,11 +94,8 @@
 
     </aside>
 
-
-    <!-- ===== MAIN CONTENT ===== -->
     <main class="main">
 
-      <!-- ===== PAGE HEADER ===== -->
       <header class="page-header">
         <div>
           <span class="eyebrow">Full report</span>
@@ -114,8 +109,6 @@
 
 
       <div id="report">
-
-        <!-- ===== HEALTH SCORE ===== -->
         <section class="score-card">
           <div class="score-side">
             <div class="ring">
@@ -166,8 +159,6 @@
           </div>
         </section>
 
-
-        <!-- ===== 50/30/20 CHECK + CASH FLOW ===== -->
         <section class="report-grid">
 
           <div class="card">
@@ -209,7 +200,6 @@
                   <span><span class="line-actual"></span>Actual</span>
                   <span id="projected-legend"><span class="line-projected"></span>Projected</span>
                 </div>
-                <!-- insights.js draws the line chart here -->
                 <div id="flow-chart"></div>
               </div>
 
@@ -225,7 +215,6 @@
         </section>
 
 
-        <!-- ===== ALL ADVICE ===== -->
         <h2 class="section-label advice-heading">All advice this month</h2>
         <!-- insights.js fills this with one card for each piece of advice -->
         <section class="advice-grid" id="advice-grid"></section>
@@ -233,7 +222,6 @@
       </div>
 
 
-      <!-- ===== STUDENT MONEY TIPS ===== -->
       <section class="card">
         <div class="tips-header">
           <h2 class="section-label">Student money tips</h2>
@@ -247,7 +235,6 @@
           </div>
         </div>
 
-        <!-- insights.js shows four tips at a time -->
         <div class="tips-grid" id="tips-grid"></div>
         <div class="tips-dots" id="tips-dots"></div>
       </section>
@@ -255,9 +242,6 @@
     </main>
   </div>
 
-
-  <!-- ===== SCRIPTS ===== -->
-  <!-- keep this order, insights.js uses the functions from the others -->
   <script src="js/storage.js"></script>
   <script src="js/auth.js"></script>
   <script src="js/calculator.js"></script>
