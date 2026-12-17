@@ -23,14 +23,13 @@ h4{
     top: 120px;
     text-align:justify;
     text-align-last: left;
-    margin-left:-70px;
+    margin-left:-95px;
 }
 
 .container{
     display: grid;
     grid-template-columns: 55% 45%;
-    width:98%;
-    min-height: calc(100vh - 48px);
+    width: 100%;
     box-sizing: border-box;
     background-color: #0b160f;
     border-radius: 24px;
@@ -42,10 +41,9 @@ h4{
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    border-radius: 15px;
-    height:100%;
+    border-radius: 20px;
+    height:100%;   
     width: 90%;
-    min-height: 0;
     position: relative;
     padding: 150px;
     box-sizing: border-box;
@@ -82,7 +80,7 @@ p1{
     align-items: center;
     justify-content: center;
     gap: 12px;
-    padding: 24px;
+    padding: 15px;
 }
 
 .signup header{
@@ -105,7 +103,7 @@ p1{
 }
 
 .signup form{
-    width:60%;
+    width:100%;
     height: auto;
     max-width: 320px;
     margin: 1px auto 0;
@@ -119,8 +117,8 @@ p1{
 .signup form select{
     background: rgb(255, 255, 255, 0.04);
     border:1px solid rgb(255, 255, 255, 0.10);
-    border-radius: 14px;
-    width: 250px;
+    border-radius: 10px;
+    width: 270px;
     color: #ffffff;
     outline:none;
     padding:10px
@@ -143,7 +141,7 @@ p1{
 .tag{
    background: rgb(255, 255, 255, 0.04);
     border:1px solid rgb(255, 255, 255, 0.10);
-    border-radius: 5px;
+    border-radius: 10px;
     color: #ffffff;
     padding:3px;
     width: 100px;
@@ -151,7 +149,7 @@ p1{
     top:-2px;
     text-align: left;
     margin-top: -2px;
-    margin-left:-190px;
+    margin-left:-210px;
     white-space: nowrap;
     font-size:x-small;
 }
@@ -189,4 +187,4 @@ span1{
 span{
     color:gold;
     font-style: italic;
-}
+}   
