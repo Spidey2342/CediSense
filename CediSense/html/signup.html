@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign up | CediSense</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/signup.css">
+</head>
+<body>
+  <main class="container">
+
+    <!-- ===== LEFT SECTION ===== -->
+    <section class="hero">
+      <div class="advisor-card">
+        <h2>CediSense Advisor</h2>
+        <p class="online"><span class="online-dot"></span>online</p>
+        <p class="advisor-text">
+          Hi! I'm your money advisor.
+          Give me <span class="gold">1 minute</span> and I'll tell you where your money should go.
+        </p>
+      </div>
+
+      <div class="hero-text">
+        <h1>
+          STOP<br>
+          GUESSING.<br>
+          GET <span class="gold-italic">ADVISED.</span>
+        </h1>
+      </div>
+    </section>
+
+    <!-- ===== SIGN UP SECTION ===== -->
+    <section class="signup">
+      <header class="signup-header">
+        <a href="index.html" class="logo">Cedi<span class="gold">Sense</span></a>
+        <a href="index.html" class="back-link">BACK TO HOME</a>
+      </header>
+
+      <div class="signup-box">
+        <p class="tag"><span class="gold">CREATE ACCOUNT</span></p>
+        <h3 class="signup-title">GET YOUR PERSONAL <br> MONEY <span class="gold-italic">ADVISOR</span></h3>
+
+        <!-- signup.js checks this form and creates the account -->
+        <form class="register-form" id="register-form">
+          <label for="username">Full name</label>
+          <input type="text" id="username" placeholder="Nana Ama" required>
+
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="you@university.edu.gh" required>
+
+          <label for="university">University</label>
+          <input type="text" id="university" placeholder="eg. HTU" required>
+
+          <label for="level">Level</label>
+          <select id="level" required>
+            <option value="">Choose your level</option>
+            <option>Level 100</option>
+            <option>Level 200</option>
+            <option>Level 300</option>
+            <option>Level 400</option>
+            <option>Postgraduate</option>
+          </select>
+
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="Create a password" minlength="8" required>
+
+          <label for="confirmed_password">Confirm password</label>
+          <input type="password" id="confirmed_password" placeholder="Confirm password" required>
+
+          <!-- errors like "Passwords do not match" show here -->
+          <p class="message" id="msg"></p>
+
+          <button type="submit" class="create-button" id="doCreate">CREATE ACCOUNT</button>
+        </form>
+
+        <p class="login">
+          Already have an account? <a href="login.html" class="gold">Log in</a>
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/signup.js"></script>
+</body>
+</html>

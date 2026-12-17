@@ -1,0 +1,829 @@
+/* insights.css: styles only the Insights page needs.
+   The colours, sidebar, header, cards and buttons come from reference.css */
+
+
+/* ===== SIDEBAR AND HEADER ===== */
+/* small changes to reference.css so this page matches the design */
+.main {
+  padding: 32px;
+}
+
+.sidebar {
+  padding: 32px;
+  gap: 40px;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: 600;
+  gap: 8px;
+}
+
+.logo .coin {
+  width: 32px;
+  height: 32px;
+  font-size: 17px;
+  background-color: var(--primary);
+  color: var(--white);
+}
+
+.user-card {
+  padding: 16px 14px;
+  border-radius: 14px;
+  background-color: #1C2721;
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  font-size: 14px;
+}
+
+.user-name {
+  font-size: 14px;
+}
+
+.user-detail {
+  font-size: 12px;
+}
+
+.nav-links {
+  gap: 8px;
+}
+
+.nav-links a {
+  color: #9CA3AF;
+}
+
+.page-header {
+  margin-bottom: 32px;
+}
+
+.page-title {
+  font-size: 30px;
+  font-weight: 500;
+  color: var(--sidebar);
+}
+
+.eyebrow {
+  padding: 5px 12px;
+  font-size: 10px;
+  color: var(--text-muted);
+  border-color: #F0F2F0;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+/* the arrow is a small svg picture instead of the browser's own arrow */
+.month-select {
+  appearance: none;
+  padding: 10px 44px 10px 16px;
+  font-size: 14px;
+  color: #4B5563;
+  background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239CA3AF' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat right 16px center;
+}
+
+.card {
+  padding: 32px;
+  border-radius: var(--radius);
+}
+
+.card-title {
+  font-size: 18px;
+}
+
+
+/* ===== SMALL SECTION LABEL ===== */
+/* grey capital letters with a yellow dot in front */
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.section-label::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--accent);
+}
+
+
+/* ===== HEALTH SCORE CARD ===== */
+.score-card {
+  display: grid;
+  grid-template-columns: 198px minmax(0, 1fr);
+  gap: 24px 48px;
+  align-items: center;
+  background: radial-gradient(circle at top right, #1C3A29, #1B2520 35%);
+  color: var(--white);
+  border-radius: var(--radius);
+  padding: 32px;
+  margin-bottom: 32px;
+  box-shadow: 0 4px 16px rgba(242, 183, 5, 0.12);
+}
+
+.score-side {
+  text-align: center;
+}
+
+.ring {
+  position: relative;
+  width: 158px;
+  height: 158px;
+  margin: 0 auto 20px;
+}
+
+/* a circle starts at 3 o'clock, so turn it to start at the top */
+.ring svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.ring circle {
+  fill: none;
+  stroke-width: 11;
+}
+
+.ring-track {
+  stroke: rgba(255, 255, 255, 0.08);
+}
+
+/* js sets stroke-dasharray to the score */
+.ring-fill {
+  stroke: var(--accent);
+  stroke-dasharray: 0 100;
+  transition: stroke-dasharray 0.6s;
+}
+
+.ring-text {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.ring-number {
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--accent);
+}
+
+.health-text {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.health-text span {
+  color: var(--accent);
+}
+
+.reason-intro {
+  color: #9CA3AF;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+/* One line: name, bar, value, badge */
+.reason-row {
+  display: grid;
+  grid-template-columns: 135px minmax(40px, 1fr) 100px 92px;
+  gap: 16px;
+  align-items: center;
+  padding: 14px 0;
+  font-size: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.reason-row:last-child {
+  border-bottom: none;
+}
+
+.reason-bar {
+  height: 8px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+/* js sets the width and adds fill-good, fill-ok or fill-caution */
+.reason-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.5s;
+}
+
+.fill-good {
+  background-color: var(--success);
+}
+
+.fill-ok {
+  background-color: var(--accent);
+}
+
+.fill-caution {
+  background-color: #F87171;
+}
+
+.reason-value {
+  font-size: 12px;
+  font-weight: 600;
+  color: #9CA3AF;
+  overflow-wrap: anywhere;
+}
+
+.level-badge {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background-color: rgba(255, 255, 255, 0.06);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.level-good {
+  color: #4CCB88;
+}
+
+.level-ok {
+  color: var(--accent);
+}
+
+.level-caution {
+  color: var(--accent);
+}
+
+/* no data yet */
+.level-none {
+  color: #9CA3AF;
+}
+
+/* "Biggest lever" goes under both columns */
+.lever {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 24px;
+}
+
+.lever p {
+  font-size: 14px;
+}
+
+.lever-score {
+  color: var(--accent);
+}
+
+.lever strong {
+  color: #4CCB88;
+}
+
+.lever-coin {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: rgba(46, 173, 107, 0.2);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+
+/* ===== 50/30/20 CHECK ===== */
+.report-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+  margin-bottom: 32px;
+}
+
+.ratio-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.ratio-row {
+  margin-bottom: 26px;
+}
+
+.ratio-row:last-child {
+  margin-bottom: 0;
+}
+
+.ratio-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.ratio-name {
+  font-weight: 600;
+}
+
+.ratio-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+#savings-bar.fill-good {
+  background-color: var(--primary);
+}
+
+/* text colours that are dark enough to read on white */
+.status-good {
+  color: var(--primary);
+}
+
+.status-ok {
+  color: #A35F00;
+}
+
+.status-caution {
+  color: #C53030;
+}
+
+.status-none {
+  color: var(--text-muted);
+}
+
+.ratio-note {
+  font-size: 13px;
+  font-style: italic;
+  color: var(--text-muted);
+  margin-top: 8px;
+}
+
+
+/* ===== CASH FLOW ===== */
+.flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 140px;
+  gap: 24px;
+  margin-top: 16px;
+}
+
+.flow-legend {
+  display: flex;
+  justify-content: flex-end;
+  gap: 16px;
+  text-transform: uppercase;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.line-actual,
+.line-projected {
+  display: inline-block;
+  width: 16px;
+  margin-right: 6px;
+  vertical-align: middle;
+  border-top: 3px solid var(--chart-green);
+}
+
+.line-projected {
+  border-top: 3px dashed var(--accent);
+}
+
+#flow-chart svg {
+  display: block;
+  width: 100%;
+}
+
+#flow-chart text {
+  font-size: 11px;
+  fill: var(--text-muted);
+}
+
+.grid-line {
+  stroke: #EEF0EE;
+}
+
+/* the line at zero is darker, below it you are out of money */
+.zero-line {
+  stroke: #9CA3AF;
+}
+
+.chart-actual,
+.chart-projected {
+  fill: none;
+  stroke: var(--chart-green);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.chart-projected {
+  stroke: var(--accent);
+  stroke-dasharray: 5 6;
+}
+
+/* invisible strip for each day, hover it to see the amount */
+.day-strip {
+  fill: transparent;
+}
+
+.day-strip:hover {
+  fill: rgba(27, 107, 69, 0.1);
+}
+
+.flow-stats {
+  border-left: 1px solid var(--border);
+  padding-left: 20px;
+}
+
+.flow-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.flow-value {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.flow-finish {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 10px;
+  border: 1px solid rgba(46, 173, 107, 0.2);
+  border-radius: 8px;
+  text-transform: uppercase;
+  font-size: 10px;
+  white-space: nowrap;
+  font-weight: 700;
+}
+
+.finish-good {
+  background-color: var(--primary-light);
+  color: var(--primary);
+}
+
+.finish-bad {
+  background-color: var(--danger-light);
+  color: #B83232;
+}
+
+
+.finish-none {
+  background-color: var(--bg);
+  color: var(--text-muted);
+}
+
+
+/* ===== ADVICE CARDS ===== */
+.advice-heading {
+  margin-bottom: 18px;
+}
+
+.advice-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+/* the "no advice yet" box is as wide as the whole row */
+.advice-empty {
+  grid-column: 1 / -1;
+  background-color: var(--white);
+}
+
+.advice-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  background-color: var(--white);
+  border-left: 4px solid;
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+
+.advice-warning {
+  border-color: var(--danger);
+}
+
+.advice-caution {
+  border-color: var(--accent);
+}
+
+.advice-good {
+  border-color: var(--success);
+}
+
+/* a ticked card fades into the page */
+.advice-card.done {
+  background-color: #F5F8F5;
+  box-shadow: none;
+}
+
+.advice-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.advice-warning .advice-tag {
+  background-color: var(--danger-light);
+  color: #B83232;
+}
+
+.advice-caution .advice-tag {
+  background-color: var(--accent-light);
+  color: #7A5A00;
+}
+
+.advice-good .advice-tag {
+  background-color: var(--primary-light);
+  color: var(--primary);
+}
+
+.advice-card h3 {
+  font-family: var(--font-body);
+  font-size: 16px;
+  margin: 12px 0 8px;
+}
+
+.advice-card p {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+}
+
+/* the label holds the action and its checkbox, so clicking either one ticks it */
+.advice-action {
+  width: 100%;
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.advice-action span {
+  padding: 6px 13px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background-color: var(--bg);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.advice-action input {
+  /* turn off the browser's own checkbox so we can draw one */
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border: 2px solid #C9D0CB;
+  border-radius: 4px;
+  background-color: var(--white);
+  cursor: pointer;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.advice-action input:checked {
+  background-color: var(--success);
+  border-color: var(--success);
+}
+
+/* the white tick is two sides of a small box, turned */
+.advice-action input:checked::after {
+  content: "";
+  width: 5px;
+  height: 10px;
+  margin-bottom: 3px;
+  border: solid var(--white);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+
+/* ===== TIPS ===== */
+.tips-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.tips-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.round-button {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background-color: var(--white);
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.round-button:hover {
+  background-color: var(--bg);
+}
+
+.round-button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.tips-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.tip-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: var(--radius-small);
+  background-color: #F5F7F5;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.tip h3 {
+  font-family: var(--font-body);
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+
+.tip p {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.tips-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 28px;
+}
+
+.tips-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background-color: var(--border);
+}
+
+.tips-dots span.selected {
+  width: 24px;
+  background-color: var(--accent);
+}
+
+
+/* ===== KEYBOARD FOCUS ===== */
+.main a:focus-visible,
+.main button:focus-visible,
+.main select:focus-visible,
+.main input:focus-visible {
+  outline: 3px solid var(--success);
+  outline-offset: 2px;
+}
+
+
+/* ===== SMALLER SCREENS ===== */
+@media (max-width: 1150px) {
+  .report-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .advice-grid,
+  .tips-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .score-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* same width as the mobile rules in reference.css */
+@media (max-width: 768px) {
+  .main {
+    padding: 20px 16px;
+  }
+
+  .sidebar {
+    padding: 16px;
+    gap: 20px;
+  }
+
+  .header-actions {
+    flex-wrap: wrap;
+  }
+
+  .score-card,
+  .card {
+    padding: 22px 18px;
+  }
+
+  /* name and badge on top, bar and value under them */
+  .reason-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px 12px;
+  }
+
+  .reason-name {
+    order: 1;
+  }
+
+  .level-badge {
+    order: 2;
+  }
+
+  .reason-bar {
+    order: 3;
+  }
+
+  .reason-value {
+    order: 4;
+  }
+
+  .flow,
+  .advice-grid,
+  .tips-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .flow-stats {
+    border-left: none;
+    padding-left: 0;
+  }
+
+  .ratio-top {
+    flex-wrap: wrap;
+  }
+}
+
+/* people who turn off animations on their device */
+@media (prefers-reduced-motion: reduce) {
+  .ring-fill,
+  .reason-fill {
+    transition: none;
+  }
+}
+
+/* loaded after reference.css, so .hidden is needed again at the end */
+.hidden {
+  display: none;
+}

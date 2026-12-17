@@ -60,12 +60,6 @@ a {
   text-decoration: none;
 }
 
-/* add this class in js to hide something */
-.hidden {
-  display: none;
-}
-
-
 /* ===== ICONS ===== */
 /* icons are inline svg, currentColor makes them the same colour as the text */
 .icon {
@@ -111,7 +105,7 @@ a {
 /* ===== PAGE LAYOUT ===== */
 .app {
   display: grid;
-  grid-template-columns: 260px 1fr;
+  grid-template-columns: 260px minmax(0, 1fr);
   min-height: 100vh;
 }
 
@@ -297,6 +291,8 @@ a {
   letter-spacing: 0.5px;
   cursor: pointer;
   transition: opacity 0.2s, transform 0.2s;
+  /* keep button text on one line */
+  white-space: nowrap;
 }
 
 .btn:hover {
@@ -1081,11 +1077,31 @@ a {
 }
 
 
+/* ===== SMALL LAPTOPS AND TABLETS ===== */
+/* four stat cards don't fit beside the sidebar, so show two per row */
+@media (max-width: 1100px) {
+  .grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* the buttons drop under the title when there is no room */
+  .page-header {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  /* the chart needs the full width, so the side card goes under it */
+  .grid-wide-left {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* ===== MOBILE ===== */
 @media (max-width: 768px) {
   /* Sidebar moves to the top instead of the left */
+  /* minmax(0, 1fr) lets the column shrink to the screen */
   .app {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .sidebar {
@@ -1096,12 +1112,19 @@ a {
 
   .nav-links {
     flex-direction: row;
-    overflow-x: auto;
+    flex-wrap: wrap;
   }
 
-  .user-card,
-  .sidebar-bottom {
+  .nav-links a {
+    padding: 10px 12px;
+  }
+
+  .user-card {
     display: none;
+  }
+
+  .sidebar-bottom {
+    margin-top: 0;
   }
 
   .main {
@@ -1113,13 +1136,34 @@ a {
     align-items: flex-start;
   }
 
+  .header-actions,
+  .card-header {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
   /* All grids become one column */
   .grid-4,
   .grid-3,
   .grid-2,
   .grid-wide-left,
   .advisor-hero {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .card {
+    padding: 20px;
+  }
+
+  /* smaller gaps and labels so six bars fit on a phone */
+  .bar-chart,
+  .bar-labels {
+    gap: 6px;
+  }
+
+  .bar-value,
+  .bar-labels span {
+    font-size: 11px;
   }
 
   .hero-score {
@@ -1134,4 +1178,76 @@ a {
     border-radius: var(--radius);
     flex-wrap: wrap;
   }
+}
+
+/* ===== HAMBURGER MENU ===== */
+/* logo and menu button sit on one line */
+.sidebar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* hidden on big screens, the full sidebar shows there */
+.menu-button {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: none;
+  color: #FFFFFF;
+  cursor: pointer;
+}
+
+.menu-button .icon-close {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    gap: 16px;
+  }
+
+  .menu-button {
+    display: flex;
+  }
+
+  /* the links stay hidden until the button is pressed */
+  .sidebar nav,
+  .sidebar .sidebar-bottom {
+    display: none;
+  }
+
+  .sidebar.menu-open nav {
+    display: block;
+  }
+
+  .sidebar.menu-open .sidebar-bottom {
+    display: flex;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 12px;
+  }
+
+  /* one link per line, like a normal phone menu */
+  .nav-links {
+    flex-direction: column;
+    flex-wrap: nowrap;
+  }
+
+  /* swap the three lines for an X when the menu is open */
+  .menu-open .menu-button .icon-open {
+    display: none;
+  }
+
+  .menu-open .menu-button .icon-close {
+    display: block;
+  }
+}
+
+/* add this class in js to hide something. Kept last so it wins */
+.hidden {
+  display: none;
 }

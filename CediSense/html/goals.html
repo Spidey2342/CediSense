@@ -1,0 +1,268 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Goals | CediSense</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Group's shared stylesheet -->
+  <link rel="stylesheet" href="css/goals.css">
+</head>
+
+<body>
+
+  <div class="app">
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar">
+
+      <div class="sidebar-top">
+        <a href="dashboard.html" class="logo">
+          <span class="coin">₵</span>
+          <div>Cedi<span class="logo-highlight">Sense</span></div>
+        </a>
+
+        <!-- only shows on phones and tablets, menu.js opens and closes the menu -->
+        <button type="button" class="menu-button" id="menu-button" aria-label="Open menu" aria-expanded="false">
+          <svg class="icon icon-open" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+          <svg class="icon icon-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+
+      <div class="user-card">
+        <div class="avatar" id="user-initials"></div>
+        <div>
+          <p class="user-name" id="user-name"></p>
+          <p class="user-detail" id="user-university"></p>
+        </div>
+      </div>
+
+      <nav>
+        <ul class="nav-links">
+
+          <li>
+            <a href="dashboard.html">
+              <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16 8 14 14 8 16 10 10 16 8"/></svg>
+              Advisor
+            </a>
+          </li>
+
+          <li>
+            <a href="budget.html">
+              <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18"/><circle cx="16" cy="15" r="1"/></svg>
+              Budget
+            </a>
+          </li>
+
+          <li>
+            <a href="goals.html" class="active">
+              <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+              Goals
+            </a>
+          </li>
+
+          <li>
+            <a href="insights.html">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M3 3v18h18"/><polyline points="7 15 11 10 14 13 20 7"/></svg>
+              Insights
+            </a>
+          </li>
+
+        </ul>
+      </nav>
+
+      <ul class="nav-links sidebar-bottom">
+
+        <li>
+          <a href="#" id="logout-link">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><path d="M21 12H9"/></svg>
+            Log out
+          </a>
+        </li>
+
+        <li>
+          <a href="#" class="reset-link" id="reset-data">
+            <svg class="icon" viewBox="0 0 24 24"><polyline points="3 4 3 10 9 10"/><path d="M3.5 15a9 9 0 1 0 2-9.4L3 10"/></svg>
+            Reset data
+          </a>
+        </li>
+
+      </ul>
+
+    </aside>
+
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main">
+
+      <!-- ===== PAGE HEADER ===== -->
+      <header class="page-header">
+
+        <div>
+          <span class="eyebrow">Savings goals</span>
+          <h1 class="page-title">Your Goals</h1>
+          <p class="muted">
+            Pick something to save for and see how much to put away each month.
+          </p>
+        </div>
+
+        <div class="header-actions">
+          <a href="#new-goal" class="btn btn-primary">
+            + New Goal
+          </a>
+        </div>
+
+      </header>
+
+
+      <!-- ===== CREATE NEW GOAL ===== -->
+      <section class="card" id="new-goal">
+
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Create a New Goal</h2>
+            <p class="card-subtitle">
+              What are you planning to save for?
+            </p>
+          </div>
+        </div>
+
+        <form id="goal-form">
+
+          <div class="grid-2">
+
+            <div class="form-group">
+              <label for="goal-name">Goal name</label>
+              <input
+                type="text"
+                id="goal-name"
+                class="input"
+                placeholder="e.g. Buy a laptop"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="target-amount">Target amount (GH₵)</label>
+              <input
+                type="number"
+                id="target-amount"
+                class="input"
+                placeholder="Enter target amount"
+                min="1"
+                step="0.01"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="saved-amount">Amount already saved (GH₵)</label>
+              <input
+                type="number"
+                id="saved-amount"
+                class="input"
+                placeholder="Enter amount saved"
+                min="0"
+                step="0.01"
+                value="0"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="deadline">Target date</label>
+              <input
+                type="date"
+                id="deadline"
+                class="input"
+                required
+              >
+            </div>
+
+          </div>
+
+          <button type="submit" class="btn btn-green">
+            Create Goal
+          </button>
+
+        </form>
+
+      </section>
+
+
+      <!-- ===== MY SAVINGS GOALS ===== -->
+      <section class="card">
+
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">My Savings Goals</h2>
+            <p class="card-subtitle">
+              Keep track of everything you are saving for.
+            </p>
+          </div>
+        </div>
+
+        <div class="empty-state" id="empty-goals">
+
+          <h3>No goals yet</h3>
+
+          <p>
+            Your savings goals will appear here when you create your first goal.
+          </p>
+
+        </div>
+
+        <!-- goals.js shows the saved goals here -->
+        <div class="goals-grid" id="goals-list"></div>
+
+      </section>
+
+
+      <!-- ===== SAVINGS ADVICE ===== -->
+      <section class="card">
+
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">CediSense Savings Advice</h2>
+            <p class="card-subtitle">
+              How much to save each month to hit your dates.
+            </p>
+          </div>
+        </div>
+
+        <!-- goals.js puts one line per goal here -->
+        <div class="goal-advice-list" id="goal-advice"></div>
+
+        <div class="empty-state" id="empty-advice">
+
+          <h3>Your savings recommendation will appear here</h3>
+
+          <p>
+            Create a savings goal to get a recommendation based on your
+            target amount, current savings and deadline.
+          </p>
+
+        </div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+
+  <!-- ===== SCRIPTS ===== -->
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/calculator.js"></script>
+  <script src="js/sidebar.js"></script>
+  <script src="js/menu.js"></script>
+  <script src="js/goals.js"></script>
+</body>
+</html>
