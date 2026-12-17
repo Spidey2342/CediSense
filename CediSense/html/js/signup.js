@@ -25,7 +25,7 @@ function handleSignUp(event) {
 
   try {
     register(username, email,university, password);
-    login(email, password);   
+     login(email, password);   
     window.location.href = "dashboard.html";
   } catch (err) {
     errorBox.textContent = err.message;
