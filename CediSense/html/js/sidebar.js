@@ -15,7 +15,12 @@ function showUserInSidebar() {
   }
 
   document.getElementById("user-name").textContent = user.name;
-  document.getElementById("user-university").textContent = user.university + " student";
+  // older accounts were made before the level field, so they only show the university
+  let detail = user.university + " student";
+  if (user.level) {
+    detail = user.level + ", " + user.university;
+  }
+  document.getElementById("user-university").textContent = detail;
   document.getElementById("user-initials").textContent = getInitials(user.name);
 }
 

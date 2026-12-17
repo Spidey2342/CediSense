@@ -15,6 +15,7 @@ function handleSignUp(event) {
   const name = document.getElementById("username").value.trim();
   const email = document.getElementById("email").value;
   const university = document.getElementById("university").value.trim();
+  const level = document.getElementById("level").value;
   const password = document.getElementById("password").value;
   const confirmedPassword = document.getElementById("confirmed_password").value;
 
@@ -23,12 +24,12 @@ function handleSignUp(event) {
     return;
   }
 
-  const error = signUp(name, email, university, password);
+  const error = signUp(name, email, university, password, level);
   if (error !== "") {
     messageBox.textContent = error;
     return;
   }
 
   logIn(email, password);
-  window.location.href = "Dashboard-CediSense.html";
+  window.location.href = "dashboard.html";
 }

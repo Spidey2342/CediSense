@@ -71,6 +71,10 @@ ul {
   color: var(--chart-green);
 }
 
+.text-bad {
+  color: #F87171;
+}
+
 /* small rounded label with a yellow dot */
 .eyebrow {
   display: inline-flex;

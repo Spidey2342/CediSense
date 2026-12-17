@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Advisor | CediSense</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+  <div class="app">
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <a href="dashboard.html" class="logo">
+          <span class="coin">₵</span>
+          <div>Cedi<span class="logo-highlight">Sense</span></div>
+        </a>
+
+        <!-- only shows on phones and tablets, menu.js opens and closes the menu -->
+        <button type="button" class="menu-button" id="menu-button" aria-label="Open menu" aria-expanded="false">
+          <svg class="icon icon-open" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+          <svg class="icon icon-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+
+      <!-- sidebar.js fills in the logged in user -->
+      <div class="user-card">
+        <div class="avatar" id="user-initials"></div>
+        <div>
+          <p class="user-name" id="user-name"></p>
+          <p class="user-detail" id="user-university"></p>
+        </div>
+      </div>
+
+      <nav>
+        <ul class="nav-links">
+          <li>
+            <a href="dashboard.html" class="active">
+              <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16 8 14 14 8 16 10 10 16 8"/></svg>
+              Advisor
+            </a>
+          </li>
+          <li>
+            <a href="budget.html">
+              <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18"/><circle cx="16" cy="15" r="1"/></svg>
+              Budget
+            </a>
+          </li>
+          <li>
+            <a href="goals.html">
+              <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+              Goals
+            </a>
+          </li>
+          <li>
+            <a href="insights.html">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M3 3v18h18"/><polyline points="7 15 11 10 14 13 20 7"/></svg>
+              Insights
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <ul class="nav-links sidebar-bottom">
+        <li>
+          <a href="#" id="logout-link">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><path d="M21 12H9"/></svg>
+            Log out
+          </a>
+        </li>
+        <li>
+          <a href="#" class="reset-link" id="reset-data">
+            <svg class="icon" viewBox="0 0 24 24"><polyline points="3 4 3 10 9 10"/><path d="M3.5 15a9 9 0 1 0 2-9.4L3 10"/></svg>
+            Reset data
+          </a>
+        </li>
+      </ul>
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main">
+
+      <!-- ===== TOP BAR ===== -->
+      <header class="topbar">
+        <div class="greeting">
+          <span class="eyebrow"><i class="dot"></i><span id="month-label">This month's check-in</span></span>
+          <h1 id="greeting">Hi there</h1>
+        </div>
+
+        <div class="topbar-actions">
+          <a href="budget.html" class="btn btn-yellow btn-lg">
+            + Add entry <i class="btn-dot"></i>
+          </a>
+        </div>
+      </header>
+
+      <!-- ===== ADVISOR BOX ===== -->
+      <section class="advisor" aria-labelledby="advisor-title">
+        <div class="advisor-body">
+          <div class="advisor-tag">
+            <span class="coin coin-small">₵</span>
+            <strong>CediSense Advisor</strong>
+            <span class="status"><i class="dot-sm"></i><span id="advisor-status">waiting for your numbers</span></span>
+          </div>
+
+          <h2 id="advisor-title">I need your numbers to advise you.</h2>
+          <p class="advisor-sub" id="advisor-sub">Add your income to get your first advice.</p>
+
+          <!-- dashboard.js puts the advice here once there is income -->
+          <ul class="advice-list" id="advice-list"></ul>
+
+          <div class="advisor-cta">
+            <a href="budget.html" class="btn btn-yellow" id="advisor-button">
+              Add income <i class="btn-dot"></i>
+            </a>
+          </div>
+
+          <ul class="steps">
+            <li>Income</li>
+            <li>Expenses</li>
+            <li>Savings goal</li>
+          </ul>
+        </div>
+
+        <div class="advisor-score">
+          <div class="ring" role="img" aria-label="Budget health score">
+            <svg viewBox="0 0 120 120">
+              <circle class="ring-track" cx="60" cy="60" r="54"></circle>
+              <circle class="ring-value" id="ring-value" cx="60" cy="60" r="54" style="--score: 0"></circle>
+            </svg>
+            <div class="ring-label">
+              <strong id="health-score">-</strong>
+              <span>/ 100</span>
+            </div>
+          </div>
+          <p class="score-text">Budget health: <span id="health-label">Not set yet</span></p>
+          <a class="score-link" href="insights.html">How scoring works</a>
+        </div>
+      </section>
+
+      <!-- ===== STAT CARDS ===== -->
+      <section class="stats" aria-label="Summary">
+        <article class="stat stat-safe">
+          <header>
+            <span class="stat-label">Safe to spend</span>
+            <span class="stat-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6l8-3z"/></svg>
+            </span>
+          </header>
+          <p class="stat-value"><span id="safe-to-spend">₵0.00</span> <small>/ week</small></p>
+          <p class="stat-note" id="safe-note">Add income to see this</p>
+        </article>
+
+        <article class="stat">
+          <header>
+            <span class="stat-label">Income</span>
+            <span class="stat-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+            </span>
+          </header>
+          <p class="stat-value" id="total-income">₵0.00</p>
+          <p class="stat-note" id="income-note">No income added yet</p>
+        </article>
+
+        <article class="stat">
+          <header>
+            <span class="stat-label">Expenses</span>
+            <span class="stat-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+            </span>
+          </header>
+          <p class="stat-value" id="total-expenses">₵0.00</p>
+          <p class="stat-note" id="expenses-note">No expenses logged yet</p>
+        </article>
+
+        <article class="stat">
+          <header>
+            <span class="stat-label">Saved</span>
+            <span class="stat-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9 12h6"/></svg>
+            </span>
+          </header>
+          <p class="stat-value" id="total-saved">₵0.00</p>
+          <p class="stat-note" id="saved-note">Your 20% savings target starts here</p>
+        </article>
+      </section>
+
+      <!-- ===== SPENDING + 50/30/20 CHECK ===== -->
+      <section class="row">
+        <article class="card">
+          <h3 class="card-title">Where your money went</h3>
+          <p class="card-sub" id="spent-note">This month so far, ₵0.00 spent</p>
+
+          <!-- dashboard.js shows one bar per category here -->
+          <div class="category-list hidden" id="category-list"></div>
+
+          <div class="empty empty-dashed" id="category-empty">
+            <span class="empty-icon" aria-hidden="true"></span>
+            <p>No spending yet. Your categories will appear here.</p>
+            <a href="budget.html" class="btn btn-outline">Add an expense</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3 class="card-title">50/30/20 check</h3>
+          <p class="card-sub" id="split-note">Add income to see your split.</p>
+
+          <ul class="split">
+            <li>
+              <div class="split-head"><span>Needs <b id="needs-percent"></b></span><em>target 50%</em></div>
+              <div class="bar"><i id="needs-bar" style="width:0%"></i></div>
+            </li>
+            <li>
+              <div class="split-head"><span>Wants <b id="wants-percent"></b></span><em>target 30%</em></div>
+              <div class="bar"><i id="wants-bar" style="width:0%"></i></div>
+            </li>
+            <li>
+              <div class="split-head"><span>Savings <b id="savings-percent"></b></span><em>target 20%</em></div>
+              <div class="bar"><i id="savings-bar" style="width:0%"></i></div>
+            </li>
+          </ul>
+
+          <p class="tip">The 50/30/20 rule helps you balance needs, wants and your future.</p>
+        </article>
+      </section>
+
+      <!-- ===== RECENT ENTRIES + GOAL ===== -->
+      <section class="row">
+        <article class="card">
+          <h3 class="card-title">Recent entries</h3>
+
+          <div class="table-scroll">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Category</th>
+                  <th>Type</th>
+                  <th class="right">Amount</th>
+                </tr>
+              </thead>
+              <!-- dashboard.js fills this with the last 5 entries -->
+              <tbody id="recent-entries"></tbody>
+            </table>
+          </div>
+
+          <div class="empty" id="entries-empty">
+            <span class="empty-icon" aria-hidden="true"></span>
+            <p>No entries yet. Add your first income to start your list.</p>
+            <a href="budget.html" class="btn btn-green">+ Add income</a>
+          </div>
+        </article>
+
+        <article class="card goal">
+          <span class="goal-icon" aria-hidden="true"></span>
+          <h3 id="goal-name">Set your first goal</h3>
+          <p id="goal-text">Laptop, phone or rent? Pick a goal and I'll show you how to get there.</p>
+
+          <div class="goal-progress">
+            <div class="bar"><i id="goal-bar" style="width:0%"></i></div>
+            <div class="goal-meta"><span id="goal-percent">0% there</span><span id="goal-amounts">₵0.00 / ₵0.00</span></div>
+          </div>
+
+          <a class="goal-link" href="goals.html" id="goal-link">Create goal</a>
+        </article>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ===== SCRIPTS ===== -->
+  <!-- keep this order, dashboard.js uses the functions from the others -->
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/calculator.js"></script>
+  <script src="js/advice.js"></script>
+  <script src="js/sidebar.js"></script>
+  <script src="js/menu.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

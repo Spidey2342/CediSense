@@ -1,6 +1,4 @@
-/* =========================================================
-   CediSense · Advisor dashboard
-   ========================================================= */
+/* Advisor dashboard styles. The sidebar matches budget, goals and insights */
 
 /* ---------- Tokens ---------- */
 :root {
@@ -25,7 +23,8 @@
   --radius: 16px;
   --radius-sm: 10px;
   --shadow: 0 1px 2px rgba(20, 30, 24, .04), 0 4px 16px rgba(20, 30, 24, .04);
-  --font: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font: "Inter", sans-serif;
+  --font-heading: "Poppins", sans-serif;
 }
 
 /* ---------- Reset ---------- */
@@ -52,7 +51,7 @@ button { cursor: pointer; border: 0; background: none; }
 /* ---------- Layout ---------- */
 .app {
   display: grid;
-  grid-template-columns: 279px minmax(0, 1fr);
+  grid-template-columns: 260px minmax(0, 1fr);
   min-height: 100vh;
 }
 .main {
@@ -64,67 +63,146 @@ button { cursor: pointer; border: 0; background: none; }
   width: 100%;
 }
 
-/* ---------- Sidebar ---------- */
+/* ---------- Sidebar (same as the other app pages) ---------- */
+.icon {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
 .sidebar {
-  background: var(--sidebar);
-  color: #0F1A14;;
-  padding: 34px 34px 30px;
+  background: #0F1A14;
+  color: #FFFFFF;
+  padding: 28px 20px;
   display: flex;
   flex-direction: column;
+  gap: 24px;
   position: sticky;
   top: 0;
   height: 100vh;
+  font-family: "Inter", sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
 }
-.brand { display: flex; align-items: center; gap: 10px; }
-.brand-mark {
-  width: 35px; height: 35px; flex: none;
-  display: grid; place-items: center;
-  background: var(--yellow);
-  color: var(--sidebar);
-  border-radius: 50%;
-  font-weight: 800; font-size: 18px;
-}
-.brand-mark-sm { width: 26px; height: 26px; font-size: 13px; }
-.brand-name { font-size: 22px; font-weight: 700; letter-spacing: -.01em; }
-.brand-name span { color: var(--yellow); }
 
-.profile {
-  margin: 34px -10px 28px;
+.sidebar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "Poppins", sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.logo-highlight {
+  color: #F2B705;
+}
+
+.coin {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #F2B705;
+  color: #0F1A14;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.user-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.06);
   padding: 12px;
-  display: flex; align-items: center; gap: 12px;
-  background: var(--sidebar-card);
-  border: 1px solid #E5E7EB(255, 255, 255, .04);
-  border-radius: 14px;
+  border-radius: 16px;
 }
+
 .avatar {
-  width: 42px; height: 42px; flex: none;
-  display: grid; place-items: center;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
-  background: var(--green);
-  font-weight: 700; font-size: 15px;
+  background: #1B6B45;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  flex-shrink: 0;
 }
-.profile-text strong { display: block; font-size: 15px; font-weight: 600; line-height: 1.2; }
-.profile-text small { color: #8d9a92; font-size: 13px; }
 
-.nav { display: flex; flex-direction: column; gap: 6px; margin: 0 -10px; }
-.nav-link {
-  padding: 13px 30px;
+.user-name {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.user-detail {
+  font-size: 13px;
+  color: #9CA3AF;
+}
+
+.nav-links {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.nav-links a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
   border-radius: 10px;
-  color: #dfe5e1;
-  font-weight: 500;
+  color: #D1D5DB;
   font-size: 15px;
-  transition: background .15s, color .15s;
+  transition: background-color 0.2s;
 }
-.nav-link:hover { background: rgba(255, 255, 255, .06); }
-.nav-link.is-active { background: var(--green); color: #fff; font-weight: 600; }
 
-.sidebar-foot {
-  margin-top: auto;
-  display: flex; flex-direction: column; gap: 18px;
-  color: #a5b0aa;
-  font-size: 15px;
+.nav-links a:hover {
+  background: rgba(255, 255, 255, 0.06);
 }
-.sidebar-foot a:hover { color: #fff; }
+
+.nav-links a.active {
+  background: #1B6B45;
+  color: #FFFFFF;
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+}
+
+.nav-links a.reset-link {
+  color: #F87171;
+}
+
+/* hamburger button, only shows on phones and tablets */
+.menu-button {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #FFFFFF;
+}
+
+.menu-button .icon-close {
+  display: none;
+}
 
 /* ---------- Top bar ---------- */
 .topbar {
@@ -154,7 +232,7 @@ button { cursor: pointer; border: 0; background: none; }
 .month-picker select {
   appearance: none;
   height: 52px; padding: 0 31px;
-  background: var(--primary-light);
+  background: var(--card);
   border: 0; border-radius: 12px;
   box-shadow: var(--shadow);
   font-weight: 500; font-size: 15px;
@@ -284,10 +362,10 @@ button { cursor: pointer; border: 0; background: none; }
 }
 .stat-value {
   margin-top: 10px;
-  font-size: 40px; line-height: 1.1; font-weight: 700; letter-spacing: -.02em;
+  font-size: 30px; line-height: 1.2; font-weight: 700; letter-spacing: -.02em;
   color: #b9bdb9;
 }
-.stat-value small { font-size: 20px; font-weight: 500; color: var(--faint); letter-spacing: 0; }
+.stat-value small { font-size: 16px; font-weight: 500; color: var(--faint); letter-spacing: 0; }
 .stat-note { margin-top: 6px; color: var(--muted); font-size: 14px; }
 
 .stat-safe {
@@ -401,18 +479,40 @@ button { cursor: pointer; border: 0; background: none; }
 }
 
 @media (max-width: 900px) {
-  .app { grid-template-columns: 1fr; }
+  .row { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* same switch point as the other app pages */
+@media (max-width: 768px) {
+  .app { grid-template-columns: minmax(0, 1fr); }
+  .main { padding: 22px 16px 32px; }
+
   .sidebar {
-    position: static; height: auto;
-    padding: 20px;
-    flex-direction: row; flex-wrap: wrap; align-items: center; gap: 16px;
+    position: static;
+    height: auto;
+    padding: 16px;
+    gap: 16px;
   }
-  .profile { margin: 0 0 0 auto; }
-  .nav { flex-direction: row; flex-wrap: wrap; margin: 0; width: 100%; order: 3; }
-  .nav-link { padding: 10px 18px; }
-  .sidebar-foot { display: none; }
-  .main { padding: 22px 18px 32px; }
-  .row { grid-template-columns: 1fr; }
+
+  .menu-button { display: flex; }
+  .user-card { display: none; }
+
+  /* links stay hidden until the menu button is pressed */
+  .sidebar nav,
+  .sidebar .sidebar-bottom { display: none; }
+
+  .sidebar.menu-open nav { display: block; }
+
+  .sidebar.menu-open .sidebar-bottom {
+    display: flex;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 12px;
+  }
+
+  .nav-links a { padding: 10px 12px; }
+
+  .menu-open .menu-button .icon-open { display: none; }
+  .menu-open .menu-button .icon-close { display: block; }
 }
 
 @media (max-width: 560px) {
@@ -421,5 +521,118 @@ button { cursor: pointer; border: 0; background: none; }
   .advisor-body { padding: 30px 22px 12px; }
   .greeting h1 { font-size: 28px; }
   .topbar-actions { width: 100%; justify-content: space-between; }
-  .profile { display: none; }
+}
+/* ---------- Extras filled in by dashboard.js ---------- */
+.greeting h1,
+.advisor h2,
+.card-title,
+.stat-value {
+  font-family: var(--font-heading);
+}
+
+.coin-small {
+  width: 26px;
+  height: 26px;
+  font-size: 13px;
+}
+
+/* one line of advice in the dark box */
+.advice-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.advice-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  font-size: 15px;
+}
+
+.advice-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.dot-warning { background: #D64545; }
+.dot-caution { background: var(--yellow); }
+.dot-good { background: #2EAD6B; }
+
+/* numbers turn dark once there is real data */
+.has-data,
+.has-data small {
+  color: var(--ink);
+}
+
+.ring-label strong.has-data {
+  color: #FFFFFF;
+}
+
+.split-head b {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* one bar per spending category */
+.category-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 28px;
+}
+
+.category-top {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 15px;
+}
+
+.bar i.bar-over {
+  background: #D64545;
+}
+
+/* the table can scroll sideways on small phones */
+.table-scroll {
+  overflow-x: auto;
+}
+
+.table td {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+
+.table td.right {
+  text-align: right;
+  font-weight: 600;
+}
+
+.amount-in {
+  color: #2EAD6B;
+}
+
+.type-badge {
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: #f1f2ef;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.goal-saved {
+  border-style: solid;
+}
+
+/* keep this last so it wins over the display rules above */
+.hidden {
+  display: none;
 }

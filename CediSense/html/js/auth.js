@@ -31,11 +31,12 @@ function findUser(email) {
 
 
 // create a new account. Returns an error message, or "" if it worked
-function signUp(name, email, university, password) {
+// level is what the student picked, like "Level 200"
+function signUp(name, email, university, password, level) {
   // emails are saved in lowercase so "Ama@mail.com" and "ama@mail.com" match
   email = email.trim().toLowerCase();
 
-  if (name === "" || email === "" || university === "" || password === "") {
+  if (name === "" || email === "" || university === "" || level === "" || password === "") {
     return "Please fill in all the fields";
   }
   if (password.length < 8) {
@@ -46,7 +47,7 @@ function signUp(name, email, university, password) {
   }
 
   const users = getUsers();
-  users.push({ name: name, email: email, university: university, password: password });
+  users.push({ name: name, email: email, university: university, level: level, password: password });
   localStorage.setItem(USERS_KEY, JSON.stringify(users));
   return "";
 }
@@ -66,7 +67,7 @@ function logIn(email, password) {
 
   // put this user's details into the app data so the pages can show their name
   const data = loadData();
-  data.user = { name: user.name, email: user.email, university: user.university };
+  data.user = { name: user.name, email: user.email, university: user.university, level: user.level };
   saveData(data);
 
   return "";
