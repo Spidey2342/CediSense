@@ -37,7 +37,6 @@ let tipsPage = 0;
 // what the chart is showing, so it can be drawn again when the window changes
 let chartData = null;
 
-showGreeting();
 fillMonthSelect();
 showReport();
 showTips();
@@ -46,13 +45,6 @@ monthSelect.addEventListener("change", showReport);
 window.addEventListener("resize", drawFlowChart);
 document.getElementById("tips-back").addEventListener("click", function () { changeTips(-1); });
 document.getElementById("tips-next").addEventListener("click", function () { changeTips(1); });
-
-
-// sidebar.js puts in the full name, this page says "Hi Ama"
-function showGreeting() {
-  const firstName = loadData().user.name.split(" ")[0];
-  document.getElementById("user-name").textContent = "Hi " + firstName;
-}
 
 
 /* ===== MONTHS ===== */

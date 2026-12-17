@@ -1,58 +1,12 @@
 /* insights.css: styles only the Insights page needs.
-   The colours, sidebar, header, cards and buttons come from reference.css */
+   The colours, sidebar, header, cards and buttons come from reference.css,
+   so the sidebar is not changed here and matches the other pages */
 
 
-/* ===== SIDEBAR AND HEADER ===== */
+/* ===== HEADER ===== */
 /* small changes to reference.css so this page matches the design */
 .main {
   padding: 32px;
-}
-
-.sidebar {
-  padding: 32px;
-  gap: 40px;
-}
-
-.logo {
-  font-size: 24px;
-  font-weight: 600;
-  gap: 8px;
-}
-
-.logo .coin {
-  width: 32px;
-  height: 32px;
-  font-size: 17px;
-  background-color: var(--primary);
-  color: var(--white);
-}
-
-.user-card {
-  padding: 16px 14px;
-  border-radius: 14px;
-  background-color: #1C2721;
-}
-
-.avatar {
-  width: 40px;
-  height: 40px;
-  font-size: 14px;
-}
-
-.user-name {
-  font-size: 14px;
-}
-
-.user-detail {
-  font-size: 12px;
-}
-
-.nav-links {
-  gap: 8px;
-}
-
-.nav-links a {
-  color: #9CA3AF;
 }
 
 .page-header {
@@ -761,11 +715,6 @@
 @media (max-width: 768px) {
   .main {
     padding: 20px 16px;
-  }
-
-  .sidebar {
-    padding: 16px;
-    gap: 20px;
   }
 
   .header-actions {

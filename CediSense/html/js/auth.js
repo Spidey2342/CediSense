@@ -8,28 +8,47 @@ const SESSION_KEY = "cedisense-session";
 
 // get the list of saved accounts
 function getUsers() {
-  return JSON.parse(loadData(USERS_KEY)) || [];
+  const savedText = localStorage.getItem(USERS_KEY);
+
+  if (savedText === null) {
+    return [];
+  }
+  return JSON.parse(savedText);
 }
 
 
-// To register a user 
-async function register(name, email,university, password) {
+// find the account with this email, or null if there is none
+function findUser(email) {
   const users = getUsers();
-  //converting to lowercase to prevent the use of invaliad email
+
+  for (let i = 0; i < users.length; i++) {
+    if (users[i].email === email) {
+      return users[i];
+    }
+  }
+  return null;
+}
+
+
+// create a new account. Returns an error message, or "" if it worked
+function signUp(name, email, university, password) {
+  // emails are saved in lowercase so "Ama@mail.com" and "ama@mail.com" match
   email = email.trim().toLowerCase();
 
-  if (users.some(u => u.email === email)) {
-    throw new Error("Email already registered");
+  if (name === "" || email === "" || university === "" || password === "") {
+    return "Please fill in all the fields";
   }
   if (password.length < 8) {
-    throw new Error("Password must be at least 8 characters");
+    return "Password must be at least 8 characters";
+  }
+  if (findUser(email) !== null) {
+    return "This email already has an account";
   }
 
-  const salt = crypto.randomUUID();           // unique salt per user
-  const passwordHash = await hashPassword(password, salt);
-
-  users.push({ id: crypto.randomUUID(), name, email,university, salt, passwordHash });
-  saveData(USERS_KEY, JSON.stringify(users));
+  const users = getUsers();
+  users.push({ name: name, email: email, university: university, password: password });
+  localStorage.setItem(USERS_KEY, JSON.stringify(users));
+  return "";
 }
 
 

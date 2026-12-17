@@ -16,8 +16,7 @@ function createEmptyData() {
       university: ""
     },
     entries: [],
-    goals: [],
-    users: []
+    goals: []
   };
 
   return emptyData;
@@ -47,9 +46,6 @@ function loadData() {
   if (!data.goals) {
     data.goals = [];
   }
-  if (!data.users) {
-  data.users = [];
-}
 
   return data;
 }
@@ -59,5 +55,6 @@ function loadData() {
 function saveData(data) {
   // Turn the object into text so localStorage can store it
   const dataAsText = JSON.stringify(data);
+
   localStorage.setItem(STORAGE_KEY, dataAsText);
 }
