@@ -23,12 +23,11 @@ function handleSignUp(event) {
     return;
   }
 
-  const error = signUp(name, email, university, password);
-  if (error !== "") {
-    messageBox.textContent = error;
-    return;
+  try {
+    register(username, email,university, password);
+     login(email, password);   
+    window.location.href = "dashboard.html";
+  } catch (err) {
+    errorBox.textContent = err.message;
   }
-
-  logIn(email, password);
-  window.location.href = "dashboard.html";
 }
