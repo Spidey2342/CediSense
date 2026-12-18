@@ -25,21 +25,6 @@ document.getElementById("filter-income").addEventListener("click", function () {
 document.getElementById("filter-expense").addEventListener("click", function () { pickFilter("expense"); });
 
 
-// today's date as "2026-12-16", the format date inputs use
-function getTodayText() {
-  const today = new Date();
-  let month = String(today.getMonth() + 1);
-  let day = String(today.getDate());
-  if (month.length === 1) {
-    month = "0" + month;
-  }
-  if (day.length === 1) {
-    day = "0" + day;
-  }
-  return today.getFullYear() + "-" + month + "-" + day;
-}
-
-
 // both date boxes start on today
 function setTodayAsDefault() {
   document.getElementById("income-date").value = getTodayText();
@@ -232,6 +217,14 @@ function makeTableRow(entry, totalIncome) {
     percent = Math.min(getPercentOfIncome(entry.amount, totalIncome), 100);
   }
 
+  // money put into a goal on the Goals page
+  if (entry.type === "saving") {
+    typeBadge = `<span class="type-badge saving-badge">SAVED</span>`;
+    amount = `<td class="saving-amount">${formatMoney(entry.amount)}</td>`;
+    category = entry.category;
+    percent = Math.min(getPercentOfIncome(entry.amount, totalIncome), 100);
+  }
+
   return `
     <tr>
       <td>${formatDate(entry.date)}</td>
@@ -257,6 +250,8 @@ function deleteEntry(event) {
   data.entries.forEach(function (entry) {
     if (entry.id !== id) {
       keptEntries.push(entry);
+    } else if (entry.type === "saving") {
+      takeFromGoal(data, entry);
     }
   });
 
@@ -264,4 +259,14 @@ function deleteEntry(event) {
   saveData(data);
   showEntries();
   showEntryCount();
+}
+
+
+// a deleted saving goes back out of its goal too
+function takeFromGoal(data, entry) {
+  data.goals.forEach(function (goal) {
+    if (goal.id === entry.goalId) {
+      goal.saved = Math.max(goal.saved - entry.amount, 0);
+    }
+  });
 }

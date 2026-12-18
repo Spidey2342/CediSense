@@ -65,7 +65,11 @@ function showStats() {
   document.querySelector(".stat-safe .stat-value").classList.add("has-data");
   document.getElementById("safe-note").textContent = getDaysLeft() + " days left this month";
   document.getElementById("income-note").textContent = "This month's income";
-  document.getElementById("saved-note").textContent = getSavingsPercent(monthEntries) + "% of your income";
+  let savedNote = getSavingsPercent(monthEntries) + "% of your income";
+  if (getTotalSavings(monthEntries) > 0) {
+    savedNote = savedNote + ", " + formatMoney(getTotalSavings(monthEntries)) + " in goals";
+  }
+  document.getElementById("saved-note").textContent = savedNote;
 }
 
 
@@ -208,6 +212,9 @@ function makeEntryRow(entry) {
   if (entry.type === "expense") {
     type = entry.kind;
     amount = `<td class="right">-${formatMoney(entry.amount)}</td>`;
+  } else if (entry.type === "saving") {
+    type = "Saved";
+    amount = `<td class="right amount-saved">${formatMoney(entry.amount)}</td>`;
   }
 
   return `

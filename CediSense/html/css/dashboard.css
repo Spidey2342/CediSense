@@ -619,6 +619,10 @@ button { cursor: pointer; border: 0; background: none; }
   color: #2EAD6B;
 }
 
+.amount-saved {
+  color: var(--green);
+}
+
 .type-badge {
   padding: 4px 10px;
   border-radius: 6px;

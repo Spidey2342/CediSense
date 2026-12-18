@@ -17,6 +17,21 @@ function formatDate(dateText) {
 }
 
 
+// today's date as "2026-12-16", the format date inputs use
+function getTodayText() {
+  const today = new Date();
+  let month = String(today.getMonth() + 1);
+  let day = String(today.getDate());
+  if (month.length === 1) {
+    month = "0" + month;
+  }
+  if (day.length === 1) {
+    day = "0" + day;
+  }
+  return today.getFullYear() + "-" + month + "-" + day;
+}
+
+
 // keep only the entries from the current month
 function getThisMonthEntries(entries) {
   const today = new Date();
@@ -56,6 +71,18 @@ function getTotalExpenses(entries) {
   let total = 0;
   for (let i = 0; i < entries.length; i++) {
     if (entries[i].type === "expense") {
+      total = total + entries[i].amount;
+    }
+  }
+  return total;
+}
+
+
+// add up the money moved into savings goals
+function getTotalSavings(entries) {
+  let total = 0;
+  for (let i = 0; i < entries.length; i++) {
+    if (entries[i].type === "saving") {
       total = total + entries[i].amount;
     }
   }

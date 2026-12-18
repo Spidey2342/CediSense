@@ -154,8 +154,11 @@ function getHealthLabel(score) {
 // how much can be spent each week for the rest of the month
 function getSafeToSpend(entries) {
   const totalIncome = getTotalIncome(entries);
-  // plan to save 20% of income
-  const plannedSavings = totalIncome * 0.2;
+  // plan to save 20% of income, or more if more was already put into goals
+  let plannedSavings = totalIncome * 0.2;
+  if (getTotalSavings(entries) > plannedSavings) {
+    plannedSavings = getTotalSavings(entries);
+  }
   const moneyLeft = totalIncome - getTotalExpenses(entries) - plannedSavings;
 
   let weeksLeft = getDaysLeft() / 7;
