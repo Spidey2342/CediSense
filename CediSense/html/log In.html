@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log in | CediSense</title>
+  <link rel="stylesheet" href="log In.css">
+</head>
+<body>
+  <main class="login-page">
+
+    <!-- Left: hero panel -->
+    <section class="hero" aria-labelledby="hero-title">
+      <!-- Replace with your photo -->
+      <img class="hero__image" src="advisor.jpg" alt="">
+
+      <aside class="advisor-card" aria-label="Advisor preview">
+        <header class="advisor-card__header">
+          <span class="advisor-card__avatar" aria-hidden="true">₵</span>
+          <div>
+            <h2 class="advisor-card__name">CediSense Advisor</h2>
+            <p class="advisor-card__status">Active now</p>
+          </div>
+        </header>
+        <p class="advisor-card__message">
+          Welcome back. You have <strong>₵85</strong> safe to spend this week.
+        </p>
+        <p class="advisor-card__goal">You're 40% to your laptop goal.</p>
+      </aside>
+
+      <h2 class="hero__title" id="hero-title">
+        Your advisor<br>is <em>waiting.</em>
+      </h2>
+    </section>
+
+    <!-- Right: login panel -->
+    <section class="auth" aria-labelledby="auth-title">
+      <a class="auth__back" href="index.html">
+        <span aria-hidden="true">&larr;</span> Back to home
+      </a>
+
+      <div class="auth__content">
+        <a class="logo" href="index.html">Cedi<span>Sense</span></a>
+        <p class="badge">Welcome back</p>
+        <h1 class="auth__title" id="auth-title">
+          Log in to get<br>your <em>advice</em>
+        </h1>
+
+        <form class="login-form" action="#" method="post">
+          <div class="field">
+            <label for="identifier">Email or student ID</label>
+            <input type="text" id="identifier" name="identifier"
+                   placeholder="ama@ug.edu.gh" autocomplete="username" required>
+          </div>
+
+          <div class="field">
+            <label for="password">Password</label>
+            <div class="field__password">
+              <input type="password" id="password" name="password"
+                     autocomplete="current-password" required>
+              <button type="button" class="toggle-password"
+                      aria-label="Show password" aria-pressed="false">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="login-form__options">
+            <label class="remember">
+              <input type="checkbox" name="remember" checked> Remember me
+            </label>
+            <a href="forgot-password.html">Forgot password?</a>
+          </div>
+
+          <!-- While submitting: change text to "Logging in…", show spinner, disable -->
+          <button type="submit" class="btn-login">
+            <span class="btn-login__text">Log in</span>
+            <span class="btn-login__spinner" aria-hidden="true" hidden></span>
+          </button>
+        </form>
+
+        <p class="auth__signup">
+          New here? <a href="signup.html">Create an account</a>
+        </p>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>
