@@ -360,13 +360,13 @@ ul {
 /* ===== QUESTIONS STRIP ===== */
 .questions-strip {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 40px;
+  /* the questions go onto a new line when they don't fit */
+  gap: 12px 40px;
   padding: 20px 6%;
   border-top: 1px solid var(--border-dark);
   border-bottom: 1px solid var(--border-dark);
-  overflow: hidden;
-  white-space: nowrap;
 }
 
 .strip-label {

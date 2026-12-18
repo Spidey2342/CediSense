@@ -4,15 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Log in | CediSense</title>
-  <link rel="stylesheet" href="log In.css">
+  <link rel="stylesheet" href="css/login.css">
 </head>
 <body>
   <main class="login-page">
 
-    <!-- Left: hero panel -->
+    <!-- ===== LEFT SECTION ===== -->
     <section class="hero" aria-labelledby="hero-title">
-      <!-- Replace with your photo -->
-      <img class="hero__image" src="advisor.jpg" alt="">
+      <img class="hero__image" src="images/advisor.jpg" alt="">
 
       <aside class="advisor-card" aria-label="Advisor preview">
         <header class="advisor-card__header">
@@ -33,10 +32,11 @@
       </h2>
     </section>
 
-    <!-- Right: login panel -->
+    <!-- ===== LOG IN SECTION ===== -->
     <section class="auth" aria-labelledby="auth-title">
       <a class="auth__back" href="index.html">
-        <span aria-hidden="true">&larr;</span> Back to home
+        <svg class="back-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        Back to home
       </a>
 
       <div class="auth__content">
@@ -46,19 +46,18 @@
           Log in to get<br>your <em>advice</em>
         </h1>
 
-        <form class="login-form" action="#" method="post">
+        <!-- signin.js checks the email and password -->
+        <form class="login-form" id="login-form">
           <div class="field">
-            <label for="identifier">Email or student ID</label>
-            <input type="text" id="identifier" name="identifier"
-                   placeholder="ama@ug.edu.gh" autocomplete="username" required>
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="ama@ug.edu.gh" autocomplete="username" required>
           </div>
 
           <div class="field">
             <label for="password">Password</label>
             <div class="field__password">
-              <input type="password" id="password" name="password"
-                     autocomplete="current-password" required>
-              <button type="button" class="toggle-password"
+              <input type="password" id="password" autocomplete="current-password" required>
+              <button type="button" class="toggle-password" id="toggle-password"
                       aria-label="Show password" aria-pressed="false">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
                      stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -69,18 +68,10 @@
             </div>
           </div>
 
-          <div class="login-form__options">
-            <label class="remember">
-              <input type="checkbox" name="remember" checked> Remember me
-            </label>
-            <a href="forgot-password.html">Forgot password?</a>
-          </div>
+          <!-- "Email or password is incorrect" shows here -->
+          <p class="login-error" id="error"></p>
 
-          <!-- While submitting: change text to "Logging in…", show spinner, disable -->
-          <button type="submit" class="btn-login">
-            <span class="btn-login__text">Log in</span>
-            <span class="btn-login__spinner" aria-hidden="true" hidden></span>
-          </button>
+          <button type="submit" class="btn-login">Log in</button>
         </form>
 
         <p class="auth__signup">
@@ -90,5 +81,10 @@
     </section>
 
   </main>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/signin.js"></script>
 </body>
 </html>
